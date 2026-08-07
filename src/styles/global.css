@@ -25,6 +25,9 @@
   --color-ash: #84837b; /* muted secondary text, placeholders */
 
   /* --- Five elemental accents (same intensity on the obsidian canvas) --- */
+  /* Accent contrast: Life, Water, Fire ok for large/UI text on obsidian.
+     Air and Land: decorative, SVG highlights, borders, filled chips with
+     obsidian foreground text. */
   --color-life: #ebfc72; /* trees/plants/life; primary accent, default; INVERSA Lime Surveyor */
   --color-life-deep: #bacd31; /* Marsh Olive; deep stop for lime gradient fades */
   --color-water: #4fd6e0; /* rivers/watersheds/coasts; deep aqua-cyan */
@@ -51,10 +54,7 @@
   --radius-mark: 3.6px;
 }
 
-/* --- Self-hosted fonts (placeholders until woff2 files are added) --- */
-/* Archivo: 400/500/600/700. JetBrains Mono: 300/400/700. Files go in
-   public/fonts/. Until then the stack falls back to system sans/mono, so
-   the build and layout are correct and only the exact face is pending. */
+/* --- Self-hosted fonts (Archivo + JetBrains Mono in public/fonts/) --- */
 @font-face {
   font-family: "Archivo";
   font-style: normal;
@@ -189,11 +189,15 @@ body {
 .btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.5em;
   font-family: var(--font-mono);
   font-size: 0.875rem;
+  line-height: 1;
   letter-spacing: 0.02em;
   padding: 14px 18px;
+  min-height: 2.75rem;
+  box-sizing: border-box;
   border-radius: var(--radius-mark);
   background: var(--color-life);
   color: var(--color-obsidian);
@@ -205,15 +209,33 @@ body {
 }
 .btn:hover {
   filter: brightness(1.08);
+  text-decoration: none;
 }
 .btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  padding: 14px 18px;
+  min-height: 2.75rem;
+  box-sizing: border-box;
+  border-radius: var(--radius-mark);
   background: transparent;
   color: var(--color-vellum);
-  border-color: var(--color-iron);
+  border: 1px solid var(--color-iron);
+  text-decoration: none;
+  transition:
+    border-color 160ms ease,
+    filter 160ms ease;
 }
 .btn-ghost:hover {
   border-color: var(--color-vellum);
   filter: none;
+  text-decoration: none;
 }
 
 /* --- Hairline rule --- */

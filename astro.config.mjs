@@ -8,6 +8,9 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
   site: "https://everpresence.ca",
   output: "static",
+  redirects: {
+    "/about": "/team",
+  },
   integrations: [react(), sitemap()],
   vite: {
     plugins: [tailwindcss()],

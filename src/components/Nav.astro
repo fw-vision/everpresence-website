@@ -2,28 +2,62 @@
 import Wordmark from "./Wordmark.astro";
 
 const links = [
+  { href: "/", label: "Home" },
   { href: "/approach", label: "Approach" },
   { href: "/precedent", label: "Precedent" },
   { href: "/presence-assembly", label: "Presence Assembly" },
   { href: "/future", label: "Future" },
-  { href: "/about", label: "About" },
+  { href: "/team", label: "Team" },
   { href: "/contact", label: "Contact" },
 ];
 const path = Astro.url.pathname;
 ---
 
-<header class="ep-nav">
+<header class="ep-nav" data-ep-nav>
   <div class="wrap ep-nav__inner">
     <a href="/" class="ep-nav__brand" aria-label="EverPresence Advocates home">
       <Wordmark />
     </a>
-    <nav class="ep-nav__links" aria-label="Primary">
+    <button
+      type="button"
+      class="ep-nav__menu-btn"
+      aria-expanded="false"
+      aria-controls="ep-nav-drawer"
+      data-ep-menu-toggle
+    >
+      <span class="ep-nav__menu-label">Menu</span>
+      <span class="ep-nav__menu-mark" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+
+<div
+  id="ep-nav-drawer"
+  class="ep-nav-drawer"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Site menu"
+  hidden
+  data-ep-drawer
+>
+  <div class="ep-nav-drawer__backdrop" data-ep-menu-close></div>
+  <div class="ep-nav-drawer__panel">
+    <div class="ep-nav-drawer__top wrap">
+      <a href="/" class="ep-nav__brand" aria-label="EverPresence Advocates home">
+        <Wordmark />
+      </a>
+      <button type="button" class="ep-nav__menu-btn" data-ep-menu-close>
+        <span class="ep-nav__menu-label">Close</span>
+        <span class="ep-nav__menu-mark ep-nav__menu-mark--close" aria-hidden="true"></span>
+      </button>
+    </div>
+    <nav class="ep-nav-drawer__links wrap" aria-label="Primary">
       {
         links.map((l) => (
           <a
             href={l.href}
-            class="ep-nav__link"
-            aria-current={path === l.href ? "page" : undefined}
+            class="ep-nav-drawer__link"
+            aria-current={path === l.href || (l.href !== "/" && path.startsWith(l.href)) ? "page" : undefined}
           >
             {l.label}
           </a>
@@ -31,52 +65,194 @@ const path = Astro.url.pathname;
       }
     </nav>
   </div>
-</header>
+</div>
+
+<script>
+  function initNav() {
+    const header = document.querySelector("[data-ep-nav]");
+    const toggle = document.querySelector("[data-ep-menu-toggle]");
+    const drawer = document.querySelector("[data-ep-drawer]");
+    if (!header || !toggle || !drawer) return;
+
+    const closes = drawer.querySelectorAll("[data-ep-menu-close]");
+    const focusables = () =>
+      Array.from(
+        drawer.querySelectorAll(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+      ).filter((el) => el instanceof HTMLElement && !el.hasAttribute("hidden"));
+
+    let lastFocus = null;
+
+    const setOpen = (open) => {
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) {
+        drawer.removeAttribute("hidden");
+        document.documentElement.classList.add("ep-menu-open");
+        lastFocus = document.activeElement;
+        const first = focusables()[0];
+        first?.focus();
+      } else {
+        drawer.setAttribute("hidden", "");
+        document.documentElement.classList.remove("ep-menu-open");
+        if (lastFocus instanceof HTMLElement) lastFocus.focus();
+      }
+    };
+
+    toggle.addEventListener("click", () => {
+      const open = toggle.getAttribute("aria-expanded") !== "true";
+      setOpen(open);
+    });
+
+    closes.forEach((el) => el.addEventListener("click", () => setOpen(false)));
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+        setOpen(false);
+      }
+      if (e.key !== "Tab" || toggle.getAttribute("aria-expanded") !== "true") return;
+      const items = focusables();
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    });
+
+    const onScroll = () => {
+      header.classList.toggle("ep-nav--scrolled", window.scrollY > 48);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
+
+  initNav();
+  document.addEventListener("astro:page-load", initNav);
+</script>
 
 <style>
   .ep-nav {
-    position: sticky;
+    position: fixed;
     top: 0;
+    left: 0;
+    right: 0;
     z-index: 50;
-    background: color-mix(in srgb, var(--color-obsidian) 88%, transparent);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--color-iron);
+    background: transparent;
+    border-bottom: 1px solid transparent;
+    transition: background 160ms ease, border-color 160ms ease;
+  }
+  .ep-nav--scrolled {
+    background: color-mix(in srgb, var(--color-obsidian) 92%, transparent);
+    border-bottom-color: var(--color-iron);
   }
   .ep-nav__inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    height: 60px;
+    height: 64px;
   }
-  .ep-nav__links {
-    display: flex;
-    gap: 1.15rem;
+  .ep-nav__menu-btn {
+    display: inline-flex;
     align-items: center;
+    gap: 0.55rem;
+    background: transparent;
+    border: 0;
+    padding: 0.35rem 0;
+    cursor: pointer;
+    color: var(--color-vellum);
   }
-  .ep-nav__link {
+  .ep-nav__menu-label {
     font-family: var(--font-mono);
     font-size: 0.8125rem;
-    letter-spacing: 0.02em;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .ep-nav__menu-btn:hover .ep-nav__menu-label {
+    color: var(--color-life);
+  }
+  .ep-nav__menu-mark {
+    width: 7px;
+    height: 7px;
+    border-radius: 3.6px;
+    background: var(--color-life);
+    flex-shrink: 0;
+  }
+  .ep-nav__menu-mark--close {
+    background: transparent;
+    border: 1px solid var(--color-life);
+  }
+
+  .ep-nav-drawer {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+  }
+  .ep-nav-drawer[hidden] {
+    display: none;
+  }
+  .ep-nav-drawer__backdrop {
+    position: absolute;
+    inset: 0;
+    background: color-mix(in srgb, var(--color-obsidian) 72%, transparent);
+  }
+  .ep-nav-drawer__panel {
+    position: relative;
+    height: 100%;
+    background: var(--color-obsidian);
+    display: flex;
+    flex-direction: column;
+    padding-block: 0 3rem;
+    animation: ep-drawer-in 220ms ease;
+  }
+  @keyframes ep-drawer-in {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .ep-nav-drawer__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+  .ep-nav-drawer__links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding-top: 2.5rem;
+  }
+  .ep-nav-drawer__link {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 5vw, 2.75rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
     color: var(--color-vellum);
     text-decoration: none;
+    padding-block: 0.35rem;
   }
-  .ep-nav__link:hover {
+  .ep-nav-drawer__link:hover {
     color: var(--color-life);
     text-decoration: none;
   }
-  .ep-nav__link[aria-current="page"] {
+  .ep-nav-drawer__link[aria-current="page"] {
     color: var(--color-life);
   }
-  @media (max-width: 720px) {
-    .ep-nav__links {
-      gap: 0.7rem;
-      font-size: 0.75rem;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-      max-width: 60%;
-    }
-    .ep-nav__link {
-      font-size: 0.7rem;
+  :global(html.ep-menu-open) {
+    overflow: hidden;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ep-nav-drawer__panel {
+      animation: none;
     }
   }
 </style>

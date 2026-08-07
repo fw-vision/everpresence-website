@@ -1,27 +1,11 @@
 import { useEffect, useState } from "react";
+import { EntityWireframe } from "./entities/EntityWireframe";
+import type { Element, Entity } from "./entities/types";
 
 /**
- * EntityVoices - the interactive centrepiece. A reader selects a natural
- * entity and sees its represented perspective, how it is represented (steward
- * plus stewarded agent), and a stance-to-policy trace. Each entity leads with
- * its element accent, teaching the five-element legend by interaction.
- *
- * Framing note: we never claim to literally speak for nature. Each perspective
- * is what an entity's represented stance could express, operationalising
- * standing that law already recognises.
+ * Hear the Elements — INVERSA Body Cams-style full-bleed stage:
+ * mono index + lede, large wireframe, floating accent callout panels.
  */
-
-type Element = "life" | "water" | "air" | "land" | "fire";
-
-interface Entity {
-  id: Element;
-  tab: string;
-  name: string;
-  kind: string;
-  perspective: string;
-  representation: string;
-  trace: string[];
-}
 
 const ACCENT: Record<Element, string> = {
   life: "var(--color-life)",
@@ -31,16 +15,26 @@ const ACCENT: Record<Element, string> = {
   fire: "var(--color-fire)",
 };
 
-const ENTITIES: Entity[] = [
+const ENTITIES: (Entity & {
+  index: string;
+  accentLabel: string;
+  accentDetail: string;
+  blurb: string;
+})[] = [
   {
     id: "water",
+    index: "001",
     tab: "Water",
     name: "The Bow River",
     kind: "River and watershed",
+    accentLabel: "FLOW NODE",
+    accentDetail: "Monitoring probe on the stance path",
+    blurb:
+      "A represented stance speaks to flow and season: volume, sediment, cold-reach fish, and diversions weighed watershed-wide.",
     perspective:
       "A represented stance for this river would speak to flow and season: the volume it needs to stay a living system, the sediment it carries, the fish that depend on its cold reaches. It would ask that a diversion or a discharge be weighed against the whole watershed, from the mountains to the sea.",
     representation:
-      "A legally liable steward, often a nation or a watershed council, supplies off-process knowledge: monitoring data, traditional ecological knowledge under appropriate protocols, and seasonal patterns. A continuously queryable stewarded agent carries that stance into the process. Where an Indigenous community stewards the river, FPIC governs the tempo of consent.",
+      "A legally liable steward supplies monitoring data and knowledge under protocol. A stewarded agent carries that stance into the process. FPIC governs consent where an Indigenous community stewards the river.",
     trace: [
       "Stance captured from the steward and monitoring data",
       "Clustered alongside human submissions",
@@ -50,13 +44,18 @@ const ENTITIES: Entity[] = [
   },
   {
     id: "land",
+    index: "002",
     tab: "Land",
     name: "A Mountain Ridge",
     kind: "Terrain and geological feature",
+    accentLabel: "SURVEY MARK",
+    accentDetail: "Sightline on irreversible slope change",
+    blurb:
+      "A represented stance speaks in the long time of stone: habitat, water-shed slopes, and what a road cut cannot rebuild.",
     perspective:
       "A represented stance for this ridge would speak in the long time of stone: the slopes that shed water to the valleys, the habitat that clings to its aspects, the erosion a road cut would set loose. It would ask that a permit account for what cannot be rebuilt within a human lifetime.",
     representation:
-      "A steward with standing for the terrain supplies survey data, slope stability, and cultural significance. The stewarded agent holds the ridge's interests as a continuous presence, available whenever a decision touches it, rather than only when a campaign can afford to appear.",
+      "A steward with standing for the terrain supplies survey data, slope stability, and cultural significance. The stewarded agent holds the ridge's interests as a continuous presence.",
     trace: [
       "Stance captured from survey and cultural knowledge",
       "Clustered alongside human submissions",
@@ -66,13 +65,18 @@ const ENTITIES: Entity[] = [
   },
   {
     id: "air",
+    index: "003",
     tab: "Air/Wind",
     name: "The Polar Jet Stream",
     kind: "Atmospheric phenomenon",
+    accentLabel: "MODEL NODE",
+    accentDetail: "Sample point for downwind effects",
+    blurb:
+      "A represented stance speaks across borders: emissions and land use read against a system that carries effects far downwind.",
     perspective:
       "A represented stance for the jet stream would speak across borders: it belongs to no jurisdiction, yet every jurisdiction shapes and is shaped by it. It would ask that emissions and land-use decisions be read against a system that carries their effects far downwind.",
     representation:
-      "Representing an omnipresent phenomenon differs from representing a bounded place. A steward here is a scientific or institutional body that models the airshed and its drivers. The stewarded agent translates that model into a stance a policy process can weigh, with the model's assumptions open to audit.",
+      "A scientific or institutional steward models the airshed. The stewarded agent translates that model into a stance a policy process can weigh, with assumptions open to audit.",
     trace: [
       "Stance derived from atmospheric models",
       "Clustered alongside human submissions",
@@ -82,13 +86,18 @@ const ENTITIES: Entity[] = [
   },
   {
     id: "life",
+    index: "004",
     tab: "Life",
     name: "An Old-Growth Stand",
     kind: "Forest and living system",
+    accentLabel: "INVENTORY TAG",
+    accentDetail: "Consent-backed knowledge on the stand",
+    blurb:
+      "A represented stance speaks to succession: centuries of structure, irreplaceable species, carbon and water held in place.",
     perspective:
       "A represented stance for this forest would speak to succession: the centuries it took to reach this state, the species that exist nowhere younger, the carbon and water it holds. It would ask that a harvest plan weigh what regrows in decades against what took generations.",
     representation:
-      "A steward, often a community with a kinship relationship to the land, supplies inventory, species records, and cultural knowledge. The stewarded agent carries the stand's interests continuously. Consent is foundational: the community controls the representation through a steward it chooses, and it can withdraw.",
+      "A community steward supplies inventory and cultural knowledge. The stewarded agent carries the stand's interests continuously. Consent is foundational and can be withdrawn.",
     trace: [
       "Stance captured from inventory and knowledge holders",
       "Clustered alongside human submissions",
@@ -98,13 +107,18 @@ const ENTITIES: Entity[] = [
   },
   {
     id: "fire",
+    index: "005",
     tab: "Fire",
     name: "The Fire Regime",
     kind: "Disturbance and risk",
+    accentLabel: "RISK EDGE",
+    accentDetail: "Regime intensity on the disturbance line",
+    blurb:
+      "A represented stance speaks to the regime a landscape evolved with: intervals, intensities, and deferred danger from suppression.",
     perspective:
       "Fire is a force and a phenomenon rather than a steward-held place, so its representation reads as the disturbance and risk register. A represented stance would speak to the regime a landscape evolved with: the intervals, the intensities, the return of fire that suppression has deferred into greater danger.",
     representation:
-      "The steward here is a fire authority or a knowledge holder of cultural burning. The stewarded agent surfaces the regime's behaviour and the risk of departing from it, so a decision can weigh managed disturbance against deferred catastrophe. Fire stays the rationed alert in this system, on the interface and in the analysis.",
+      "A fire authority or cultural-burning knowledge holder stewards the regime. The stewarded agent surfaces behaviour and risk so decisions weigh managed disturbance against deferred catastrophe.",
     trace: [
       "Regime modelled from fire history and cultural knowledge",
       "Risk clustered alongside human submissions",
@@ -119,9 +133,7 @@ export default function EntityVoices() {
   const [reduced, setReduced] = useState(false);
 
   useEffect(() => {
-    setReduced(
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    );
+    setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   }, []);
 
   const entity = ENTITIES.find((e) => e.id === active) ?? ENTITIES[0];
@@ -138,26 +150,8 @@ export default function EntityVoices() {
   };
 
   return (
-    <div
-      style={{
-        border: "1px solid var(--color-iron)",
-        borderRadius: "3.6px",
-        background:
-          "color-mix(in srgb, var(--color-vellum) 2%, var(--color-obsidian))",
-      }}
-    >
-      {/* Tabs */}
-      <div
-        role="tablist"
-        aria-label="Represented entities"
-        style={{
-          display: "flex",
-          flexWrap: "wrap",
-          gap: "6px",
-          padding: "14px",
-          borderBottom: "1px solid var(--color-iron)",
-        }}
-      >
+    <div className="ep-elements">
+      <div role="tablist" aria-label="Elements" className="ep-elements__tabs">
         {ENTITIES.map((e, i) => {
           const on = e.id === active;
           return (
@@ -168,18 +162,14 @@ export default function EntityVoices() {
               tabIndex={on ? 0 : -1}
               onClick={() => setActive(e.id)}
               onKeyDown={(ev) => onKey(ev, i)}
+              className="ep-elements__tab"
               style={{
-                fontFamily: "var(--font-mono)",
-                fontSize: "13px",
-                letterSpacing: "0.04em",
-                textTransform: "uppercase",
-                padding: "6px 10px",
-                borderRadius: "3.6px",
-                cursor: "pointer",
                 background: on ? ACCENT[e.id] : "transparent",
                 color: on ? "var(--color-obsidian)" : "var(--color-vellum)",
-                border: `1px solid ${on ? ACCENT[e.id] : "var(--color-iron)"}`,
-                transition: reduced ? "none" : "background 220ms ease, color 220ms ease, border-color 220ms ease",
+                borderColor: on ? ACCENT[e.id] : "var(--color-iron)",
+                transition: reduced
+                  ? "none"
+                  : "background 220ms ease, color 220ms ease, border-color 220ms ease",
               }}
             >
               {e.tab}
@@ -188,168 +178,207 @@ export default function EntityVoices() {
         })}
       </div>
 
-      {/* Panel */}
       <div
         role="tabpanel"
-        style={{
-          padding: "clamp(18px, 4vw, 32px)",
-          transition: reduced ? "none" : "border-color 220ms ease",
-        }}
+        className="ep-elements__stage"
+        aria-label={`${entity.name}: ${entity.kind}`}
       >
-        <div
-          style={{
-            display: "flex",
-            alignItems: "baseline",
-            gap: "10px",
-            flexWrap: "wrap",
-          }}
-        >
-          <span
-            aria-hidden="true"
-            style={{
-              width: "12px",
-              height: "12px",
-              borderRadius: "3.6px",
-              background: accent,
-              display: "inline-block",
-            }}
-          />
-          <h3
-            style={{
-              fontFamily: "var(--font-display)",
-              fontSize: "clamp(1.6rem, 4vw, 2.2rem)",
-              lineHeight: 1.06,
-              letterSpacing: "-0.03em",
-              fontWeight: 400,
-              margin: 0,
-              color: "var(--color-vellum)",
-            }}
-          >
-            {entity.name}
-          </h3>
-          <span
-            style={{
-              fontFamily: "var(--font-mono)",
-              fontSize: "13px",
-              letterSpacing: "0.04em",
-              textTransform: "uppercase",
-              color: "var(--color-ash)",
-            }}
-          >
-            {entity.kind}
-          </span>
+        <div className="ep-elements__intro">
+          <p className="ep-elements__index" style={{ color: accent }}>
+            {entity.index} · {entity.tab.toUpperCase()}
+          </p>
+          <h3 className="ep-elements__name">{entity.name}</h3>
+          <p className="ep-elements__kind">{entity.kind}</p>
+          <p className="ep-elements__blurb">{entity.blurb}</p>
+          <p className="ep-elements__rep">{entity.representation}</p>
         </div>
 
-        <div
-          style={{
-            display: "grid",
-            gap: "clamp(20px, 4vw, 40px)",
-            gridTemplateColumns: "1fr",
-            marginTop: "22px",
-          }}
-        >
-          <Block label="ITS PERSPECTIVE" accent={accent} body={entity.perspective} />
-          <Block
-            label="HOW IT IS REPRESENTED"
-            accent={accent}
-            body={entity.representation}
-          />
+        <div className="ep-elements__figure">
+          <EntityWireframe element={entity.id} reduced={reduced} />
 
-          <div>
-            <p
-              style={{
-                fontFamily: "var(--font-mono)",
-                fontSize: "13px",
-                letterSpacing: "0.04em",
-                color: accent,
-                margin: "0 0 12px",
-              }}
-            >
-              STANCE TO POLICY
+          <aside
+            className="ep-elements__callout ep-elements__callout--feature"
+            style={{ borderColor: "var(--color-iron)" }}
+          >
+            <p className="ep-elements__callout-label" style={{ color: accent }}>
+              · {entity.accentLabel}
             </p>
-            <ol
-              style={{
-                listStyle: "none",
-                margin: 0,
-                padding: 0,
-                display: "flex",
-                flexWrap: "wrap",
-                gap: "8px",
-                alignItems: "center",
-              }}
-            >
+            <p className="ep-elements__callout-body">{entity.accentDetail}</p>
+          </aside>
+
+          <aside className="ep-elements__callout ep-elements__callout--trace">
+            <p className="ep-elements__callout-label" style={{ color: accent }}>
+              · STANCE TO POLICY
+            </p>
+            <ol className="ep-elements__trace">
               {entity.trace.map((step, i) => (
-                <li
-                  key={i}
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "8px",
-                  }}
-                >
-                  <span
-                    style={{
-                      fontFamily: "var(--font-mono)",
-                      fontSize: "12px",
-                      color: "var(--color-vellum)",
-                      border: "1px solid var(--color-iron)",
-                      borderLeft: `2px solid ${accent}`,
-                      borderRadius: "3.6px",
-                      padding: "6px 9px",
-                    }}
-                  >
-                    {step}
+                <li key={i} style={{ color: accent }}>
+                  <span className="ep-elements__trace-num">
+                    {String(i + 1).padStart(2, "0")}
                   </span>
-                  {i < entity.trace.length - 1 && (
-                    <span aria-hidden="true" style={{ color: accent }}>
-                      &rarr;
-                    </span>
-                  )}
+                  <span className="ep-elements__trace-text">{step}</span>
                 </li>
               ))}
             </ol>
-          </div>
+          </aside>
         </div>
       </div>
-    </div>
-  );
-}
 
-function Block({
-  label,
-  accent,
-  body,
-}: {
-  label: string;
-  accent: string;
-  body: string;
-}) {
-  return (
-    <div>
-      <p
-        style={{
-          fontFamily: "var(--font-mono)",
-          fontSize: "13px",
-          letterSpacing: "0.04em",
-          color: accent,
-          margin: "0 0 10px",
-        }}
-      >
-        {label}
-      </p>
-      <p
-        style={{
-          fontFamily: "var(--font-display)",
-          fontSize: "1.05rem",
-          lineHeight: 1.6,
-          letterSpacing: "-0.02em",
-          color: "var(--color-vellum)",
-          margin: 0,
-          maxWidth: "62ch",
-        }}
-      >
-        {body}
-      </p>
+      <style>{`
+        .ep-elements {
+          display: flex;
+          flex-direction: column;
+          gap: 1.25rem;
+        }
+        .ep-elements__tabs {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 6px;
+        }
+        .ep-elements__tab {
+          font-family: var(--font-mono);
+          font-size: 13px;
+          letter-spacing: 0.04em;
+          text-transform: uppercase;
+          padding: 6px 10px;
+          border-radius: 3.6px;
+          cursor: pointer;
+          border: 1px solid var(--color-iron);
+        }
+        .ep-elements__stage {
+          position: relative;
+          display: grid;
+          gap: 1.5rem;
+          min-height: min(78vh, 820px);
+          padding: clamp(1rem, 3vw, 1.75rem) 0 0;
+        }
+        .ep-elements__intro {
+          max-width: 36ch;
+          z-index: 2;
+        }
+        .ep-elements__index {
+          margin: 0 0 0.75rem;
+          font-family: var(--font-mono);
+          font-size: 0.875rem;
+          letter-spacing: 0.06em;
+          text-transform: uppercase;
+        }
+        .ep-elements__name {
+          margin: 0;
+          font-family: var(--font-display);
+          font-size: clamp(1.75rem, 4vw, 2.5rem);
+          line-height: 1.05;
+          letter-spacing: -0.03em;
+          font-weight: 400;
+          color: var(--color-vellum);
+        }
+        .ep-elements__kind {
+          margin: 0.4rem 0 0;
+          font-family: var(--font-mono);
+          font-size: 12px;
+          letter-spacing: 0.04em;
+          text-transform: uppercase;
+          color: var(--color-ash);
+        }
+        .ep-elements__blurb {
+          margin: 1rem 0 0;
+          font-family: var(--font-display);
+          font-size: 1.05rem;
+          line-height: 1.55;
+          letter-spacing: -0.02em;
+          color: var(--color-vellum);
+        }
+        .ep-elements__rep {
+          margin: 0.85rem 0 0;
+          font-family: var(--font-display);
+          font-size: 0.95rem;
+          line-height: 1.55;
+          letter-spacing: -0.02em;
+          color: var(--color-ash);
+        }
+        .ep-elements__figure {
+          position: relative;
+          min-width: 0;
+        }
+        .ep-elements__callout {
+          border: 1px solid var(--color-iron);
+          background: color-mix(in srgb, var(--color-obsidian) 88%, transparent);
+          padding: 0.85rem 1rem;
+          border-radius: 0;
+          clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+        }
+        .ep-elements__callout-label {
+          margin: 0 0 0.45rem;
+          font-family: var(--font-mono);
+          font-size: 12px;
+          letter-spacing: 0.05em;
+          text-transform: uppercase;
+        }
+        .ep-elements__callout-body {
+          margin: 0;
+          font-family: var(--font-mono);
+          font-size: 12px;
+          line-height: 1.45;
+          color: var(--color-vellum);
+        }
+        .ep-elements__callout--feature {
+          margin-top: 1rem;
+        }
+        .ep-elements__callout--trace {
+          margin-top: 0.75rem;
+        }
+        .ep-elements__trace {
+          list-style: none;
+          margin: 0;
+          padding: 0;
+          display: grid;
+          gap: 0.55rem;
+        }
+        .ep-elements__trace li {
+          display: grid;
+          grid-template-columns: 1.6rem 1fr;
+          gap: 0.45rem;
+          font-family: var(--font-mono);
+          font-size: 11px;
+          line-height: 1.4;
+        }
+        .ep-elements__trace-num {
+          opacity: 0.85;
+        }
+        .ep-elements__trace-text {
+          color: var(--color-vellum);
+        }
+
+        @media (min-width: 960px) {
+          .ep-elements__stage {
+            grid-template-columns: minmax(220px, 320px) minmax(0, 1fr);
+            align-items: stretch;
+            gap: 2rem;
+          }
+          .ep-elements__intro {
+            padding-top: 1rem;
+          }
+          .ep-elements__figure {
+            min-height: min(72vh, 720px);
+          }
+          .ep-elements__callout--feature {
+            position: absolute;
+            top: 8%;
+            left: 4%;
+            max-width: 220px;
+            margin-top: 0;
+            z-index: 2;
+          }
+          .ep-elements__callout--trace {
+            position: absolute;
+            right: 2%;
+            bottom: 8%;
+            max-width: 280px;
+            margin-top: 0;
+            z-index: 2;
+          }
+        }
+      `}</style>
     </div>
   );
 }

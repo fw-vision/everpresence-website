@@ -1,36 +1,39 @@
---- 
+---
 import Main from "../layouts/Main.astro";
-import PageHeader from "../components/PageHeader.astro";
 import FeatureCard from "../components/FeatureCard.astro";
 import DataTag from "../components/DataTag.astro";
-import ElementTag from "../components/ElementTag.astro";
-import Placeholder from "../components/Placeholder.astro";
-import FullBleedImage from "../components/FullBleedImage.astro";
-import BusinessCard from "../components/BusinessCard.astro";
 import EntityVoices from "../components/widgets/EntityVoices";
 import PresenceFlow from "../components/widgets/PresenceFlow";
 
 const title = "EverPresence Advocates | Places have standing";
-const description = "EverPresence Advocates helps governments, communities, and stewards seat places and phenomena as first-class citizens in decision-making.";
+const description =
+  "EverPresence Advocates helps governments, communities, and stewards seat places and phenomena as first-class citizens in decision-making.";
 ---
 
 <Main title={title} description={description}>
-  <section class="reveal">
-    <FullBleedImage
-      label="hero-life.webp"
-      brief="aerial forest + wetland, lime grade"
-      height="80vh"
+  <section class="ep-hero">
+    <img
+      class="ep-hero__image"
+      src="/images/entities/hero-life.webp"
+      alt="Aerial forest canopy and wetland edge"
+      width="1920"
+      height="1080"
+      fetchpriority="high"
+      decoding="async"
     />
-  </section>
-
-  <section class="wrap section">
-    <div class="reveal">
-      <p class="label">EVERPRESENCE ADVOCATES // PLACE-BASED REPRESENTATION</p>
-      <h1 class="display">Places have standing</h1>
-      <p class="ebleed">
-        The legal ground exists: courts and legislatures have granted rivers and ecosystems standing in more than a dozen jurisdictions. EverPresence Advocates designs the connective process that operationalises this recognition.
+    <div class="ep-hero__veil" aria-hidden="true"></div>
+    <div class="wrap ep-hero__content">
+      <p class="label ep-hero__eyebrow">
+        EVERPRESENCE ADVOCATES // PLACE-BASED REPRESENTATION
       </p>
-      <div class="flex gap-4">
+      <h1 class="display">Places have standing</h1>
+      <p class="ep-hero__lede">
+        The legal ground exists: courts and legislatures have granted rivers and
+        ecosystems standing in more than a dozen jurisdictions. EverPresence
+        Advocates designs the connective process that operationalises this
+        recognition.
+      </p>
+      <div class="ep-hero__actions">
         <a href="/contact" class="btn">Start a conversation</a>
         <a href="/approach" class="btn-ghost">See the approach</a>
       </div>
@@ -41,10 +44,15 @@ const description = "EverPresence Advocates helps governments, communities, and 
     <div class="reveal">
       <h2 class="heading">Attention asymmetry</h2>
       <p>
-        Decisions affecting rivers, mountains, and airsheds are made without the affected entity on the record. Capital secures human representation; a river secures none. This asymmetry distorts outcomes, delays consent, and undermines trust.
+        Decisions affecting rivers, mountains, and airsheds are made without the
+        affected entity on the record. Capital secures human representation; a
+        river secures none. This asymmetry distorts outcomes, delays consent, and
+        undermines trust.
       </p>
-      <DataTag label="12+ jurisdictions" element="life" />
-      <DataTag label="FPIC governed" element="life" />
+      <div class="ep-tag-row">
+        <DataTag label="12+ jurisdictions" element="life" />
+        <DataTag label="FPIC governed" element="life" />
+      </div>
     </div>
   </section>
 
@@ -68,10 +76,12 @@ const description = "EverPresence Advocates helps governments, communities, and 
     </div>
   </section>
 
-  <section class="wrap section">
-    <div class="reveal">
-      <h2 class="heading">Hear the represented</h2>
-      <EntityVoices client:visible />
+  <section class="ep-elements-section">
+    <div class="wrap">
+      <div class="reveal">
+        <h2 class="heading">Hear the Elements</h2>
+        <EntityVoices client:visible />
+      </div>
     </div>
   </section>
 
@@ -86,7 +96,9 @@ const description = "EverPresence Advocates helps governments, communities, and 
     <div class="reveal">
       <h2 class="heading">Delivery via Presence Assembly</h2>
       <p>
-        The neutral CitizenPOV Presence Assembly platform carries the representation; EverPresence designs and advocates; the firewall keeps the platform neutral.
+        The neutral CitizenPOV Presence Assembly platform carries the
+        representation; EverPresence designs and advocates; the firewall keeps
+        the platform neutral.
       </p>
       <a href="/presence-assembly" class="btn">Learn more</a>
     </div>
@@ -98,3 +110,67 @@ const description = "EverPresence Advocates helps governments, communities, and 
     </div>
   </section>
 </Main>
+
+<style>
+  .ep-hero {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+  }
+  .ep-hero__image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 0;
+  }
+  .ep-hero__veil {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--color-obsidian) 88%, transparent) 0%,
+      color-mix(in srgb, var(--color-obsidian) 35%, transparent) 45%,
+      color-mix(in srgb, var(--color-obsidian) 18%, transparent) 100%
+    );
+    pointer-events: none;
+  }
+  .ep-hero__content {
+    position: relative;
+    z-index: 1;
+    padding-block: 5.5rem 4.5rem;
+    max-width: 1200px;
+  }
+  .ep-hero__eyebrow {
+    color: var(--color-vellum);
+    margin-bottom: 1rem;
+  }
+  .ep-hero__lede {
+    max-width: 42ch;
+    margin-top: 1.25rem;
+    color: var(--color-vellum);
+  }
+  .ep-hero__actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.75rem;
+  }
+  .ep-tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.25rem;
+  }
+  .ep-elements-section {
+    padding-block: clamp(3.5rem, 10vw, 6.5rem);
+  }
+  .ep-elements-section .heading {
+    margin-bottom: 1.25rem;
+  }
+</style>

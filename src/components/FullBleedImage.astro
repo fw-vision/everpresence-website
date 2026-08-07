@@ -8,44 +8,74 @@ export interface Props {
   height?: string;
   label?: string;
   brief?: string;
+  element?: "life" | "water" | "air" | "land" | "fire";
 }
 
-const { src, alt, caption, height = "60vh", label, brief } = Astro.props;
+const {
+  src,
+  alt,
+  caption,
+  height = "60vh",
+  label,
+  brief,
+  element = "life",
+} = Astro.props;
 ---
 
-<div class="ep-full-bleed">
-  {src ? (
-    <img src={src} alt={alt} class="ep-full-bleed__image" style={`height: ${height};`} />
-  ) : (
-    <div class="ep-full-bleed__placeholder" style={`height: ${height};`}>
-      <Placeholder label={label ?? "bleed-image.webp"} brief={brief ?? "Edge-to-edge photographic moment"} element="life" />
-    </div>
-  )}
-  {caption && <figcaption class="ep-full-bleed__caption font-mono">{caption}</figcaption>}
-</div>
+<figure class="ep-full-bleed">
+  {
+    src ? (
+      <img
+        src={src}
+        alt={alt}
+        class="ep-full-bleed__image"
+        style={`height: ${height};`}
+        loading="lazy"
+        decoding="async"
+      />
+    ) : (
+      <div class="ep-full-bleed__placeholder" style={`height: ${height};`}>
+        <Placeholder
+          label={label ?? "bleed-image.webp"}
+          brief={brief ?? "Edge-to-edge photographic moment"}
+          element={element}
+        />
+      </div>
+    )
+  }
+  {
+    caption && (
+      <figcaption class="ep-full-bleed__caption font-mono">{caption}</figcaption>
+    )
+  }
+</figure>
 
 <style>
   .ep-full-bleed {
     position: relative;
-    display: flex;
-    flex-direction: column;
+    display: block;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
   }
-  .ep-full-bleed__image, .ep-full-bleed__placeholder {
+  .ep-full-bleed__image {
+    display: block;
     width: 100%;
     object-fit: cover;
+    border: 0;
+    border-radius: 0;
   }
   .ep-full-bleed__placeholder {
-    align-self: stretch;
-    margin-inline: auto;
-    max-width: 1440px;
-    border: 0;
+    width: 100%;
   }
   .ep-full-bleed__caption {
-    text-align: center;
+    text-align: left;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding: 0.7em 1.25rem;
     font-size: var(--text-caption);
     letter-spacing: 0.04em;
     text-transform: uppercase;
     color: var(--color-ash);
-    padding: 0.7em 0;
   }
 </style>

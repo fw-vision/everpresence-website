@@ -1,254 +1,220 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
 /**
- * PresenceFlow - animated SVG mechanism: entity to steward to stewarded agent 
- * (oracle) to Presence Assembly pipeline to policy record.
+ * PresenceFlow - stance-to-policy pipeline.
+ * HTML/CSS steps with labels outside markers (no text-in-circle overflow).
  */
 
 type Element = "life" | "water" | "air" | "land" | "fire";
 
-export default function PresenceFlow({ element = "life" }: { element?: Element }) {
-  const pathRef = useRef<SVGPathElement>(null);
-  const svgRef = useRef<SVGSVGElement>(null);
-  const [reducedMotion, setReducedMotion] = useState(true);
+const STEPS = [
+  {
+    title: "ENTITY",
+    lede: "A place, force, or phenomenon",
+  },
+  {
+    title: "STEWARD",
+    lede: "A legally liable representative",
+  },
+  {
+    title: "STEWARDED AGENT",
+    lede: "Continuously queryable oracle",
+  },
+  {
+    title: "PRESENCE ASSEMBLY",
+    lede: "Transparency and audit pipeline",
+  },
+  {
+    title: "POLICY RECORD",
+    lede: "Auditable consultation map",
+  },
+] as const;
+
+const ACCENT: Record<Element, string> = {
+  life: "var(--color-life)",
+  water: "var(--color-water)",
+  air: "var(--color-air)",
+  land: "var(--color-land)",
+  fire: "var(--color-fire)",
+};
+
+export default function PresenceFlow({
+  element = "life",
+}: {
+  element?: Element;
+}) {
+  const [reduced, setReduced] = useState(false);
+  const accent = ACCENT[element];
 
   useEffect(() => {
-    setReducedMotion(
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    );
+    setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   }, []);
 
-  const pulseColor = (() => {
-    switch (element) {
-      case "water":
-        return "var(--color-water)";
-      case "land":
-        return "var(--color-land)";
-      case "air":
-        return "var(--color-air)";
-      case "fire":
-        return "var(--color-fire)";
-      default:
-        return "var(--color-life)";
-    }
-  })();
-
-  useEffect(() => {
-    if (reducedMotion || !pathRef.current || !svgRef.current) return;
-
-    const path = pathRef.current;
-    const svg = svgRef.current;
-    const len = path.getTotalLength();
-
-    let offset = 0;
-    let start: number | null = null;
-
-    const animate = (time: number) => {
-      if (start === null) start = time;
-      const elapsed = time - start;
-      offset = (elapsed / 3000) * len * -1.6; // negative to run rightward
-      const inv = window.getComputedStyle(svg, null).getPropertyValue("direction") === "rtl" ? -1 : 1;
-      path.style.strokeDashoffset = `${inv * offset}px`;
-      start < time + 3000 ? requestAnimationFrame(animate) : (start = null);
-    };
-
-    path.style.stroke = pulseColor;
-    path.style.strokeDasharray = `${len}px`;
-    path.style.strokeDashoffset = `${len}px`;
-    requestAnimationFrame(animate);
-
-    return () => {
-      if (start) cancelAnimationFrame(start);
-    };
-  }, [element, reducedMotion, pulseColor]);
-
   return (
-    <svg
-      ref={svgRef}
-      viewBox="0 0 840 200"
-      className="w-full h-auto"
-      role="img"
-      aria-label="Presence Flow: Natural entity to steward to stewarded agent to Presence Assembly to policy record"
-    >
+    <div className="ep-flow" style={{ ["--flow-accent" as string]: accent }}>
+      <div className="ep-flow__track" aria-hidden="true">
+        <div className="ep-flow__line">
+          <div
+            className={
+              reduced ? "ep-flow__pulse ep-flow__pulse--static" : "ep-flow__pulse"
+            }
+          />
+        </div>
+      </div>
+
+      <ol className="ep-flow__steps">
+        {STEPS.map((step) => (
+          <li key={step.title} className="ep-flow__step">
+            <span className="ep-flow__marker" />
+            <div className="ep-flow__copy">
+              <p className="ep-flow__title">{step.title}</p>
+              <p className="ep-flow__lede">{step.lede}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+
       <style>{`
+        .ep-flow {
+          position: relative;
+          width: 100%;
+          padding-block: 0.5rem 0.25rem;
+        }
+        .ep-flow__track {
+          display: none;
+        }
+        .ep-flow__steps {
+          list-style: none;
+          margin: 0;
+          padding: 0;
+          display: grid;
+          gap: 1.5rem;
+        }
+        .ep-flow__step {
+          display: grid;
+          grid-template-columns: 1.25rem 1fr;
+          gap: 0.85rem;
+          align-items: start;
+          position: relative;
+        }
+        .ep-flow__step:not(:last-child)::before {
+          content: "";
+          position: absolute;
+          left: 0.55rem;
+          top: 1.35rem;
+          bottom: -1.5rem;
+          width: 1px;
+          background: linear-gradient(
+            to bottom,
+            var(--flow-accent),
+            var(--color-iron)
+          );
+          opacity: 0.55;
+        }
+        .ep-flow__marker {
+          width: 1.15rem;
+          height: 1.15rem;
+          margin-top: 0.15rem;
+          border-radius: 50%;
+          border: 1.5px solid var(--flow-accent);
+          background: var(--color-obsidian);
+          box-shadow: 0 0 0 3px var(--color-obsidian);
+          z-index: 1;
+        }
+        .ep-flow__copy {
+          min-width: 0;
+        }
+        .ep-flow__title {
+          margin: 0;
+          font-family: var(--font-mono);
+          font-size: 0.8125rem;
+          letter-spacing: 0.04em;
+          text-transform: uppercase;
+          color: var(--color-vellum);
+          line-height: 1.3;
+        }
+        .ep-flow__lede {
+          margin: 0.35rem 0 0;
+          font-family: var(--font-mono);
+          font-size: 0.75rem;
+          line-height: 1.45;
+          letter-spacing: 0.01em;
+          color: var(--color-ash);
+          white-space: normal;
+          max-width: 28ch;
+        }
+
+        @media (min-width: 900px) {
+          .ep-flow {
+            padding-top: 1.75rem;
+          }
+          .ep-flow__track {
+            display: block;
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 2.15rem;
+            height: 2px;
+            pointer-events: none;
+          }
+          .ep-flow__line {
+            position: relative;
+            height: 1px;
+            margin-inline: 6%;
+            background: var(--color-iron);
+            overflow: hidden;
+          }
+          .ep-flow__pulse {
+            position: absolute;
+            inset: 0 auto 0 0;
+            width: 28%;
+            background: linear-gradient(
+              90deg,
+              transparent,
+              var(--flow-accent),
+              transparent
+            );
+            animation: ep-flow-pulse 2.8s linear infinite;
+          }
+          .ep-flow__pulse--static {
+            animation: none;
+            width: 100%;
+            opacity: 0.35;
+            background: var(--flow-accent);
+          }
+          @keyframes ep-flow-pulse {
+            from { transform: translateX(-30%); }
+            to { transform: translateX(380%); }
+          }
+          .ep-flow__steps {
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 1rem;
+            align-items: start;
+          }
+          .ep-flow__step {
+            grid-template-columns: 1fr;
+            justify-items: start;
+            gap: 0.9rem;
+            padding-top: 0;
+          }
+          .ep-flow__step:not(:last-child)::before {
+            display: none;
+          }
+          .ep-flow__marker {
+            margin-top: 0;
+            margin-left: 0.15rem;
+          }
+          .ep-flow__lede {
+            max-width: 18ch;
+          }
+        }
+
         @media (prefers-reduced-motion: reduce) {
-          .presence-flow-anchor {
-            animation: none !important;
+          .ep-flow__pulse {
+            animation: none;
           }
         }
       `}</style>
-
-      <path
-        ref={pathRef}
-        d="M70 100 Q 210 80 340 100 T 630 100"
-        fill="none"
-        stroke={reducedMotion ? "var(--color-iron)" : "var(--color-iron, #404040)"}
-        strokeWidth={1.2}
-        strokeLinecap="round"
-      />
-
-      <path
-        d="M70 100 Q 210 100 340 100 Q 490 100 630 100"
-        fill="none"
-        stroke={reducedMotion ? "var(--color-iron)" : "var(--color-iron, #404040)"}
-        strokeWidth={1.2}
-        strokeOpacity={0.3}
-      />
-
-      <path
-        d="M70 100 Q 210 100 340 100 Q 490 100 630 100"
-        fill="none"
-        stroke={pulseColor}
-        strokeWidth={1.4}
-        strokeLinecap="round"
-        strokeDasharray="12 8"
-        className={reducedMotion ? "opacity-0" : "presence-flow-anchor"}
-      />
-
-      <circle
-        cx="70"
-        cy="100"
-        r="48"
-        fill="var(--color-obsidian)"
-        stroke={reducedMotion ? "var(--color-iron)" : "var(--color-life)"}
-        strokeWidth={1.6}
-      />
-      <text
-        x="70"
-        y="86"
-        textAnchor="middle"
-        fontFamily="var(--font-mono)"
-        fontSize="10"
-        fill="var(--color-vellum)"
-      >
-        ENTITY
-      </text>
-      <text
-        x="70"
-        y="108"
-        textAnchor="middle"
-        fontFamily="var(--font-mono)"
-        fontSize="8"
-        fill="var(--color-ash)"
-      >
-        A place, force, or phenomenon
-      </text>
-
-      <circle
-        cx="210"
-        cy="100"
-        r="48"
-        fill="var(--color-obsidian)"
-        stroke={reducedMotion ? "var(--color-iron)" : "var(--color-life)"}
-        strokeWidth={1.6}
-      />
-      <text
-        x="210"
-        y="86"
-        textAnchor="middle"
-        fontFamily="var(--font-mono)"
-        fontSize="10"
-        fill="var(--color-vellum)"
-      >
-        STEWARD
-      </text>
-      <text
-        x="210"
-        y="108"
-        textAnchor="middle"
-        fontFamily="var(--font-mono)"
-        fontSize="8"
-        fill="var(--color-ash)"
-      >
-        A legally liable representative
-      </text>
-
-      <circle
-        cx="350"
-        cy="100"
-        r="48"
-        fill="var(--color-obsidian)"
-        stroke={reducedMotion ? "var(--color-iron)" : "var(--color-life)"}
-        strokeWidth={1.6}
-      />
-      <text
-        x="350"
-        y="86"
-        textAnchor="middle"
-        fontFamily="var(--font-mono)"
-        fontSize="10"
-        fill="var(--color-vellum)"
-      >
-        STEWARDED AGENT
-      </text>
-      <text
-        x="350"
-        y="108"
-        textAnchor="middle"
-        fontFamily="var(--font-mono)"
-        fontSize="8"
-        fill="var(--color-ash)"
-      >
-        Continuously queryable oracle
-      </text>
-
-      <circle
-        cx="490"
-        cy="100"
-        r="48"
-        fill="var(--color-obsidian)"
-        stroke={reducedMotion ? "var(--color-iron)" : "var(--color-life)"}
-        strokeWidth={1.6}
-      />
-      <text
-        x="490"
-        y="86"
-        textAnchor="middle"
-        fontFamily="var(--font-mono)"
-        fontSize="10"
-        fill="var(--color-vellum)"
-      >
-        PRESENCE ASSEMBLY
-      </text>
-      <text
-        x="490"
-        y="108"
-        textAnchor="middle"
-        fontFamily="var(--font-mono)"
-        fontSize="8"
-        fill="var(--color-ash)"
-      >
-        Transparency & audit pipeline
-      </text>
-
-      <circle
-        cx="630"
-        cy="100"
-        r="48"
-        fill="var(--color-obsidian)"
-        stroke={reducedMotion ? "var(--color-iron)" : "var(--color-life)"}
-        strokeWidth={1.6}
-      />
-      <text
-        x="630"
-        y="86"
-        textAnchor="middle"
-        fontFamily="var(--font-mono)"
-        fontSize="10"
-        fill="var(--color-vellum)"
-      >
-        POLICY RECORD
-      </text>
-      <text
-        x="630"
-        y="108"
-        textAnchor="middle"
-        fontFamily="var(--font-mono)"
-        fontSize="8"
-        fill="var(--color-ash)"
-      >
-        Auditable consultation map
-      </text>
-    </svg>
+    </div>
   );
 }

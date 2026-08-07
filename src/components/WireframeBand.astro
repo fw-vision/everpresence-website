@@ -1,0 +1,109 @@
+---
+export interface Props {
+  /** Unique contour banner id under public/images/bands/contour-{id}.* */
+  band: "approach" | "precedent" | "presence-assembly";
+  element: "life" | "water" | "air" | "land" | "fire";
+  alt: string;
+  height?: string;
+  caption?: string;
+}
+
+const {
+  band,
+  element,
+  alt,
+  height = "min(50vh, 520px)",
+  caption,
+} = Astro.props;
+
+const accentVar = {
+  life: "var(--color-life)",
+  water: "var(--color-water)",
+  air: "var(--color-air)",
+  land: "var(--color-land)",
+  fire: "var(--color-fire)",
+}[element];
+
+const baseSrc = `/images/bands/contour-${band}.webp`;
+const accentSrc = `/images/bands/contour-${band}-accent.png`;
+---
+
+<figure
+  class="ep-wire-band"
+  style={`--wire-accent: ${accentVar}; --wire-height: ${height};`}
+>
+  <div class="ep-wire-band__stage">
+    <img
+      class="ep-wire-band__base"
+      src={baseSrc}
+      alt={alt}
+      width="1600"
+      height="900"
+      loading="lazy"
+      decoding="async"
+    />
+    <div
+      class="ep-wire-band__accent"
+      style={`-webkit-mask-image: url(${accentSrc}); mask-image: url(${accentSrc});`}
+      aria-hidden="true"
+    >
+    </div>
+  </div>
+  {
+    caption && (
+      <figcaption class="ep-wire-band__caption font-mono">{caption}</figcaption>
+    )
+  }
+</figure>
+
+<style>
+  .ep-wire-band {
+    position: relative;
+    display: block;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+  }
+  .ep-wire-band__stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: var(--wire-height);
+    background: var(--color-obsidian);
+    overflow: hidden;
+  }
+  .ep-wire-band__base {
+    display: block;
+    width: 100%;
+    height: var(--wire-height);
+    max-height: none;
+    object-fit: cover;
+    object-position: center;
+    border: 0;
+  }
+  .ep-wire-band__accent {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: var(--wire-accent);
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-size: cover;
+    mask-size: cover;
+    opacity: 0.95;
+    mix-blend-mode: screen;
+  }
+  .ep-wire-band__caption {
+    max-width: 1200px;
+    margin-inline: auto;
+    padding: 0.7em 1.5rem;
+    font-size: var(--text-caption);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-ash);
+  }
+</style>

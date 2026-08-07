@@ -59,18 +59,19 @@ Everything web-facing is drawn only from public-safe brand, strategy, and preced
 src/
   layouts/Main.astro          Head + Nav + Footer + scroll-reveal observer
   pages/
-    index.astro               Home: hero "Places have standing", the problem (attention asymmetry), three-part offer, EntityVoices island, PresenceFlow, delivery-via-Presence-Assembly, CTA
+    index.astro               Home: overlaid hero "Places have standing", attention asymmetry, three-part offer, Hear the Elements (EntityVoices), PresenceFlow, delivery-via-Presence-Assembly, CTA
     approach.astro            The inclusion process (steward -> agent -> representation logic), FPIC/consent, the CITAble Business Index credibility layer
     precedent.astro           Rightsholding precedents (Whanganui, Atrato, Magpie River, Mar Menor) as scannable evidence
     presence-assembly.astro   The delivery platform, the advocacy/neutral firewall, stance-to-policy
-    about.astro               Origin, conviction, two-entity model, three co-originators
-    contact.astro             mailto + digital business cards (Francis, Erin, Kimberly)
+    about.astro               (redirects to /team)
+    team.astro                Origin, conviction, two-entity model, co-originator business cards
+    contact.astro             mailto + partner enquiry paths (cards live on Team)
   components/
     Nav.astro, Footer.astro, Wordmark.astro
     PageHeader.astro, Placeholder.astro, DataTag.astro, ElementTag.astro
     FullBleedImage.astro, FeatureCard.astro, BusinessCard.astro
     widgets/
-      EntityVoices.tsx        Selectable entities (Water/Land/Air/Life/Fire); each reveals its perspective, how it is represented (steward + agent), and a stance-to-policy trace. Leads with its element accent. React island.
+      EntityVoices.tsx        Hear the Elements: selectable Water/Land/Air/Life/Fire; entity wireframe SVGs with elemental accent highlights for stance-to-policy; perspective and representation copy. React island.
       PresenceFlow.tsx        Animated SVG: entity -> steward -> stewarded agent (oracle) -> Presence Assembly pipeline -> policy record. React island.
   styles/global.css           EverPresence design tokens (@theme), five-element accents, self-hosted fonts, helpers
 public/
@@ -110,4 +111,4 @@ Three co-originators, all titled "Co-originator, Advocate": Francis Wang (`franc
 
 ## Active build work
 
-Initial scaffold and full draft: all six pages, both React islands, placeholder imagery, and the docs set. Visual finetuning and real imagery are handed to Cursor via `docs/plans/` (gitignored).
+Presentable visual pass complete: self-hosted fonts, AI hero/band imagery, INVERSA Menu nav + overlaid home hero, Hear the Elements wireframes, QR cards, OG image. Further finetuning as needed.

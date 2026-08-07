@@ -59,11 +59,11 @@ const accentVar = {
   <div class="ep-card__contact">
     <div class="ep-card__contact-block">
       <p class="ep-card__org">{org}</p>
-      <a href={`mailto:${email}`} class="ep-card__email" class="block hover:text-ink">
+      <a href={`mailto:${email}`} class="ep-card__email">
         {email}
       </a>
       {phone && (
-        <a href={`tel:${phone.replace(/[^0-9+]/g, "")}`} class="block hover:text-ink">
+        <a href={`tel:${phone.replace(/[^0-9+]/g, "")}`}>
           {phone}
         </a>
       )}

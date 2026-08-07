@@ -64,7 +64,7 @@ Apply -0.03em tracking to all Archivo text regardless of size; the tracking is p
 
 | Component | Role |
 |-----------|------|
-| `Nav.astro` | Sticky, translucent-blur nav; wordmark left, mono links right; active state in Life |
+| `Nav.astro` | Fixed transparent float over hero; wordmark left; mono Menu drawer right; Life active state |
 | `Footer.astro` | Hairline-topped footer; wordmark, tagline, mono links, meta |
 | `Wordmark.astro` | Ever + Presence (Presence in the lead accent) |
 | `PageHeader.astro` | Interior page header: mono eyebrow label, heading, lede |
@@ -79,7 +79,7 @@ Apply -0.03em tracking to all Archivo text regardless of size; the tracking is p
 
 | Island | Role |
 |--------|------|
-| `EntityVoices.tsx` | Selectable entities (Water/Land/Air/Life/Fire). Each reveals its perspective, how it is represented (steward + stewarded agent), and a stance-to-policy trace. Leads with its element accent. |
+| `EntityVoices.tsx` | Hear the Elements: selectable Water/Land/Air/Life/Fire. Wireframe entity form factor with elemental accent highlights for stance-to-policy; perspective and representation copy. |
 | `PresenceFlow.tsx` | Animated SVG mechanism: entity to steward to stewarded agent (oracle) to Presence Assembly pipeline to policy record. |
 
 ## Motion

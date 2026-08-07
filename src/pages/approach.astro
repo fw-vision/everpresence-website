@@ -3,9 +3,7 @@ import Main from "../layouts/Main.astro";
 import PageHeader from "../components/PageHeader.astro";
 import FeatureCard from "../components/FeatureCard.astro";
 import DataTag from "../components/DataTag.astro";
-import ElementTag from "../components/ElementTag.astro";
-import FullBleedImage from "../components/FullBleedImage.astro";
-import BusinessCard from "../components/BusinessCard.astro";
+import WireframeBand from "../components/WireframeBand.astro";
 
 const title = "Approach | EverPresence Advocates";
 const description = "The process of inclusion: design the inclusion process, build stewarded agents, champion the practice.";
@@ -13,6 +11,14 @@ const description = "The process of inclusion: design the inclusion process, bui
 
 <Main title={title} description={description}>
   <PageHeader eyebrow="APPROACH" title="The process of inclusion" element="land" />
+
+  <section class="reveal">
+    <WireframeBand
+      band="approach"
+      element="land"
+      alt="Full-width contour banner of monitoring transects across terrain"
+    />
+  </section>
 
   <section class="wrap section">
     <div class="grid gap-8">

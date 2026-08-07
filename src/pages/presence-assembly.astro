@@ -2,7 +2,7 @@
 import Main from "../layouts/Main.astro";
 import PageHeader from "../components/PageHeader.astro";
 import FeatureCard from "../components/FeatureCard.astro";
-import Placeholder from "../components/Placeholder.astro";
+import WireframeBand from "../components/WireframeBand.astro";
 
 const title = "Presence Assembly | EverPresence Advocates";
 const description =
@@ -16,6 +16,14 @@ const description =
     element="air"
     lede="The neutral platform that seats places and phenomena in the same auditable consultation pipeline used for citizens."
   />
+
+  <section class="reveal">
+    <WireframeBand
+      band="presence-assembly"
+      element="air"
+      alt="Full-width contour banner of a representation network over terrain"
+    />
+  </section>
 
   <section class="wrap section">
     <div class="reveal">
@@ -67,14 +75,6 @@ const description =
         open data. The place's perspective becomes a traceable line item rather
         than an omission.
       </p>
-      <div style="margin-top:1.5rem">
-        <Placeholder
-          label="band-presence-assembly.webp"
-          brief="Abstract aerial suggesting a representation network over terrain, air grade"
-          ratio="21/9"
-          element="air"
-        />
-      </div>
     </div>
   </section>
 

@@ -1,36 +1,19 @@
 ---
 import Main from "../layouts/Main.astro";
 import PageHeader from "../components/PageHeader.astro";
-import FeatureCard from "../components/FeatureCard.astro";
+import BusinessCard from "../components/BusinessCard.astro";
 
-const title = "About | EverPresence Advocates";
+const title = "Team | EverPresence Advocates";
 const description =
-  "Why we built EverPresence: places and phenomena are affected by decisions yet hold no standing. We exist to change that.";
-
-const team = [
-  {
-    name: "Francis Wang",
-    element: "life" as const,
-    body: "Co-originator, Advocate. Brings the process design, the CITAble methodology, and the venture-building.",
-  },
-  {
-    name: "Erin Trochim",
-    element: "water" as const,
-    body: "Co-originator, Advocate. Brings geospatial and environmental-data depth, and the scholarship on rightsholding for places.",
-  },
-  {
-    name: "Kimberly Yazzie",
-    element: "land" as const,
-    body: "Co-originator, Advocate. Brings Indigenous data-sovereignty and consent expertise, and the guardianship-tradition grounding.",
-  },
-];
+  "The co-originators of EverPresence Advocates: Francis Wang, Erin Trochim, and Kimberly Yazzie.";
 ---
 
 <Main title={title} description={description}>
   <PageHeader
-    eyebrow="ABOUT"
-    title="Why we built EverPresence"
+    eyebrow="TEAM"
+    title="The co-originators"
     element="life"
+    lede="EverPresence began in a working session where the three of us developed the idea of seating places as first-class citizens together. We share the origin and the conviction."
   />
 
   <section class="wrap section">
@@ -65,22 +48,35 @@ const team = [
 
   <section class="wrap section">
     <div class="reveal">
-      <h2 class="heading">The co-originators</h2>
-      <p style="max-width:62ch">
-        EverPresence began in a working session where the three of us developed
-        the idea of seating places as first-class citizens together. We share
-        the origin and the conviction.
+      <h2 class="heading">Cards</h2>
+      <p style="max-width:62ch; margin-bottom:1.5rem">
+        Francis brings process design and the CITAble methodology. Erin brings
+        geospatial and environmental-data depth. Kimberly brings Indigenous
+        data-sovereignty, consent expertise, and guardianship-tradition grounding.
       </p>
-      <div class="grid gap-8" style="margin-top:1.5rem">
-        {
-          team.map((m) => (
-            <FeatureCard title={m.name} body={m.body} element={m.element} />
-          ))
-        }
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <BusinessCard
+          name="Francis Wang"
+          role="Co-originator, Advocate"
+          email="francis.wang@fw.vision"
+          element="life"
+          qr="/images/qr/qr-life.webp"
+        />
+        <BusinessCard
+          name="Erin Trochim"
+          role="Co-originator, Advocate"
+          email="edtrochim@alaska.edu"
+          element="water"
+          qr="/images/qr/qr-water.webp"
+        />
+        <BusinessCard
+          name="Kimberly Yazzie"
+          role="Co-originator, Advocate"
+          email="kimberly.yazzie@ubc.ca"
+          element="land"
+          qr="/images/qr/qr-land.webp"
+        />
       </div>
-      <p style="max-width:62ch; margin-top:1.5rem">
-        Reach any of us directly on the <a href="/contact">contact page</a>.
-      </p>
     </div>
   </section>
 
