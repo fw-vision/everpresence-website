@@ -1,0 +1,81 @@
+---
+import Wordmark from "./Wordmark.astro";
+
+const links = [
+  { href: "/approach", label: "Approach" },
+  { href: "/precedent", label: "Precedent" },
+  { href: "/presence-assembly", label: "Presence Assembly" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+];
+const path = Astro.url.pathname;
+---
+
+<header class="ep-nav">
+  <div class="wrap ep-nav__inner">
+    <a href="/" class="ep-nav__brand" aria-label="EverPresence Advocates home">
+      <Wordmark />
+    </a>
+    <nav class="ep-nav__links" aria-label="Primary">
+      {
+        links.map((l) => (
+          <a
+            href={l.href}
+            class="ep-nav__link"
+            aria-current={path === l.href ? "page" : undefined}
+          >
+            {l.label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>
+
+<style>
+  .ep-nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--color-obsidian) 88%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--color-iron);
+  }
+  .ep-nav__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+  .ep-nav__links {
+    display: flex;
+    gap: 1.15rem;
+    align-items: center;
+  }
+  .ep-nav__link {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    letter-spacing: 0.02em;
+    color: var(--color-vellum);
+    text-decoration: none;
+  }
+  .ep-nav__link:hover {
+    color: var(--color-life);
+    text-decoration: none;
+  }
+  .ep-nav__link[aria-current="page"] {
+    color: var(--color-life);
+  }
+  @media (max-width: 720px) {
+    .ep-nav__links {
+      gap: 0.7rem;
+      font-size: 0.75rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      max-width: 60%;
+    }
+    .ep-nav__link {
+      font-size: 0.7rem;
+    }
+  }
+</style>

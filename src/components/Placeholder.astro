@@ -1,0 +1,70 @@
+---
+export interface Props {
+  label: string;
+  brief: string;
+  ratio?: string;
+  element?: "life" | "water" | "air" | "land" | "fire";
+}
+
+const { label, brief, ratio = "16/9", element = "life" } = Astro.props;
+
+const elementColor = {
+  life: "var(--color-life)",
+  water: "var(--color-water)",
+  air: "var(--color-air)",
+  land: "var(--color-land)",
+  fire: "var(--color-fire)",
+}[element];
+---
+
+<div class="ep-placeholder" style={`aspect-ratio: ${ratio};`}>
+  <div class="ep-placeholder__inner">
+    <span class="ep-placeholder__label font-mono">{label}</span>
+    <span class="ep-placeholder__brief">{brief}</span>
+    <svg class="ep-placeholder__tick" width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M4 12.6111L8.92308 17.5L20 6.5" stroke={elementColor} stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+</div>
+
+<style>
+  .ep-placeholder {
+    position: relative;
+    width: 100%;
+    border: 1px solid var(--color-iron);
+    border-radius: var(--radius-mark);
+    background: color-mix(in srgb, var(--color-obsidian) 94%, transparent);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .ep-placeholder__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    position: relative;
+    gap: 1em;
+  }
+  .ep-placeholder__label {
+    position: absolute;
+    top: 0.7em;
+    left: 0.7em;
+    font-size: var(--text-caption);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-ash);
+  }
+  .ep-placeholder__brief {
+    color: var(--color-ash);
+    font-size: var(--text-caption);
+    text-align: center;
+    padding: 0 1em;
+  }
+  .ep-placeholder__tick {
+    position: absolute;
+    bottom: 0.85em;
+    right: 0.85em;
+    opacity: 0.4;
+  }
+</style>

@@ -1,0 +1,51 @@
+---
+import Placeholder from "./Placeholder.astro";
+
+export interface Props {
+  src?: string;
+  alt: string;
+  caption?: string;
+  height?: string;
+  label?: string;
+  brief?: string;
+}
+
+const { src, alt, caption, height = "60vh", label, brief } = Astro.props;
+---
+
+<div class="ep-full-bleed">
+  {src ? (
+    <img src={src} alt={alt} class="ep-full-bleed__image" style={`height: ${height};`} />
+  ) : (
+    <div class="ep-full-bleed__placeholder" style={`height: ${height};`}>
+      <Placeholder label={label ?? "bleed-image.webp"} brief={brief ?? "Edge-to-edge photographic moment"} element="life" />
+    </div>
+  )}
+  {caption && <figcaption class="ep-full-bleed__caption font-mono">{caption}</figcaption>}
+</div>
+
+<style>
+  .ep-full-bleed {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  .ep-full-bleed__image, .ep-full-bleed__placeholder {
+    width: 100%;
+    object-fit: cover;
+  }
+  .ep-full-bleed__placeholder {
+    align-self: stretch;
+    margin-inline: auto;
+    max-width: 1440px;
+    border: 0;
+  }
+  .ep-full-bleed__caption {
+    text-align: center;
+    font-size: var(--text-caption);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-ash);
+    padding: 0.7em 0;
+  }
+</style>

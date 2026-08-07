@@ -1,0 +1,70 @@
+---
+import Wordmark from "./Wordmark.astro";
+
+const year = new Date().getFullYear();
+const links = [
+  { href: "/approach", label: "Approach" },
+  { href: "/precedent", label: "Precedent" },
+  { href: "/presence-assembly", label: "Presence Assembly" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+];
+---
+
+<footer class="ep-footer">
+  <div class="wrap ep-footer__inner">
+    <div class="ep-footer__brand">
+      <Wordmark size="sm" />
+      <p class="ep-footer__tagline">Places have standing.</p>
+    </div>
+    <nav class="ep-footer__links" aria-label="Footer">
+      {links.map((l) => <a href={l.href}>{l.label}</a>)}
+    </nav>
+    <p class="ep-footer__meta">
+      EverPresence Advocates · everpresence.ca · © {year}
+    </p>
+  </div>
+</footer>
+
+<style>
+  .ep-footer {
+    border-top: 1px solid var(--color-iron);
+    margin-top: 4rem;
+  }
+  .ep-footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem 3rem;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-block: 3rem;
+  }
+  .ep-footer__tagline {
+    margin-top: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-ash);
+    letter-spacing: 0.04em;
+  }
+  .ep-footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+  }
+  .ep-footer__links a {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--color-vellum);
+    text-decoration: none;
+  }
+  .ep-footer__links a:hover {
+    color: var(--color-life);
+  }
+  .ep-footer__meta {
+    width: 100%;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-ash);
+    letter-spacing: 0.03em;
+  }
+</style>

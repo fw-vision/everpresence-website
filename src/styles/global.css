@@ -1,0 +1,256 @@
+@import "tailwindcss";
+
+/* Scan Astro/React sources for class usage (Tailwind 4, no JS config) */
+@source "../**/*.{astro,html,js,jsx,ts,tsx,md,mdx}";
+
+/*
+  EverPresence Advocates design tokens.
+  Reference class: INVERSA (inversa.com) - a dark conservation-tech command
+  console. Near-black olive-cast canvas, warm off-white text, flat and
+  shadowless, near-zero radius, editorial type at architectural sizes, mono
+  for every label and telemetry annotation.
+
+  Signature extension: a FIVE-ELEMENT accent system. INVERSA's single lime
+  survey-marker becomes "Life"; four sibling accents at the same intensity
+  represent Water, Air, Land, and Fire. One element leads per section; Life
+  is the default; Fire is rationed as the secondary emphasis.
+  See docs/brand/DESIGN.md for the full spec.
+*/
+
+@theme {
+  /* --- Canvas and neutrals (INVERSA, unchanged) --- */
+  --color-obsidian: #13140e; /* page canvas; olive-cast near-black */
+  --color-vellum: #f4f3e8; /* primary text; warm off-white paper */
+  --color-iron: #404040; /* hairline borders, dividers */
+  --color-ash: #84837b; /* muted secondary text, placeholders */
+
+  /* --- Five elemental accents (same intensity on the obsidian canvas) --- */
+  --color-life: #ebfc72; /* trees/plants/life; primary accent, default; INVERSA Lime Surveyor */
+  --color-life-deep: #bacd31; /* Marsh Olive; deep stop for lime gradient fades */
+  --color-water: #4fd6e0; /* rivers/watersheds/coasts; deep aqua-cyan */
+  --color-air: #c7d3f2; /* airsheds/jet streams; pale sky with violet cast */
+  --color-land: #d69a52; /* terrain/mountains/soil; warm ochre-clay */
+  --color-fire: #f2622e; /* disturbance/risk; Hotspot orange; rationed secondary */
+
+  /* --- Typography --- */
+  /* Archivo stands in for the commercial NB International Pro (INVERSA).
+     Alternatives to try if licensed: SF Old Republic, Armegoe. */
+  --font-display: "Archivo", ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Monaco,
+    Consolas, monospace;
+
+  /* Type scale (INVERSA minor third; compressed editorial) */
+  --text-caption: 0.8125rem; /* 13px */
+  --text-body: 1.125rem; /* 18px */
+  --text-subheading: 1.8125rem; /* 29px */
+  --text-heading: 3.625rem; /* 58px */
+  --text-display: 4.5rem; /* 72px */
+
+  /* --- Radius (near-zero instrument-panel) --- */
+  --radius-mark: 3.6px;
+}
+
+/* --- Self-hosted fonts (placeholders until woff2 files are added) --- */
+/* Archivo: 400/500/600/700. JetBrains Mono: 300/400/700. Files go in
+   public/fonts/. Until then the stack falls back to system sans/mono, so
+   the build and layout are correct and only the exact face is pending. */
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/archivo-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/archivo-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/archivo-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/archivo-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("/fonts/jetbrains-mono-300.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/jetbrains-mono-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/jetbrains-mono-700.woff2") format("woff2");
+}
+
+html {
+  background: var(--color-obsidian);
+  color: var(--color-vellum);
+  font-family: var(--font-display);
+  font-size: var(--text-body);
+  line-height: 1.62;
+  letter-spacing: -0.03em;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+/* --- Typographic helpers --- */
+.font-mono {
+  font-family: var(--font-mono);
+  letter-spacing: normal;
+}
+
+.display {
+  font-size: clamp(2.75rem, 7vw, var(--text-display));
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  font-weight: 400;
+}
+
+.heading {
+  font-size: clamp(2rem, 5vw, var(--text-heading));
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  font-weight: 400;
+}
+
+.subheading {
+  font-size: var(--text-subheading);
+  line-height: 1.28;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Mono label / coordinate annotation */
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-ash);
+}
+
+/* --- Layout primitives --- */
+.wrap {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+.section {
+  padding-block: clamp(3.5rem, 10vw, 6.5rem); /* 56-104px section gap */
+}
+
+/* --- Survey-marker data tag (per element) --- */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 5px 7px;
+  border-radius: var(--radius-mark);
+  border: 1px solid currentColor;
+  background: transparent;
+}
+
+/* --- Action button (filled with the lead element accent) --- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  letter-spacing: 0.02em;
+  padding: 14px 18px;
+  border-radius: var(--radius-mark);
+  background: var(--color-life);
+  color: var(--color-obsidian);
+  border: 1px solid var(--color-life);
+  text-decoration: none;
+  transition:
+    filter 160ms ease,
+    transform 160ms ease;
+}
+.btn:hover {
+  filter: brightness(1.08);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--color-vellum);
+  border-color: var(--color-iron);
+}
+.btn-ghost:hover {
+  border-color: var(--color-vellum);
+  filter: none;
+}
+
+/* --- Hairline rule --- */
+.rule {
+  border: 0;
+  border-top: 1px solid var(--color-iron);
+}
+
+/* --- Scroll-reveal (progressive enhancement; visible by default) --- */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 600ms ease,
+      transform 600ms ease;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* --- Full-bleed image band (photo is the surface; no chrome) --- */
+.bleed {
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+}
+
+a {
+  color: var(--color-life);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}

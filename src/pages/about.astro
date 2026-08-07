@@ -1,0 +1,92 @@
+---
+import Main from "../layouts/Main.astro";
+import PageHeader from "../components/PageHeader.astro";
+import FeatureCard from "../components/FeatureCard.astro";
+
+const title = "About | EverPresence Advocates";
+const description =
+  "Why we built EverPresence: places and phenomena are affected by decisions yet hold no standing. We exist to change that.";
+
+const team = [
+  {
+    name: "Francis Wang",
+    element: "life" as const,
+    body: "Co-originator, Advocate. Brings the process design, the CITAble methodology, and the venture-building.",
+  },
+  {
+    name: "Erin Trochim",
+    element: "water" as const,
+    body: "Co-originator, Advocate. Brings geospatial and environmental-data depth, and the scholarship on rightsholding for places.",
+  },
+  {
+    name: "Kimberly Yazzie",
+    element: "land" as const,
+    body: "Co-originator, Advocate. Brings Indigenous data-sovereignty and consent expertise, and the guardianship-tradition grounding.",
+  },
+];
+---
+
+<Main title={title} description={description}>
+  <PageHeader
+    eyebrow="ABOUT"
+    title="Why we built EverPresence"
+    element="life"
+  />
+
+  <section class="wrap section">
+    <div class="reveal">
+      <h2 class="heading">Conviction</h2>
+      <p style="max-width:62ch">
+        Decisions shape rivers, mountains, airsheds, and forests, yet those
+        places hold no standing in the processes that decide their future.
+        Capital secures human representation; a place secures none. EverPresence
+        exists to close that gap, grounded in the legal standing that courts and
+        legislatures already grant across more than a dozen jurisdictions.
+      </p>
+      <p style="max-width:62ch">
+        We operationalise standing that law already recognises. We design the
+        process, build the stewarded agents that carry a place's interests, and
+        champion the practice until a watershed's voice on the record is normal.
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="reveal">
+      <h2 class="heading">The two-entity model</h2>
+      <p style="max-width:62ch">
+        EverPresence advocates and designs; the neutral platform stays neutral.
+        The advocacy and the transparency infrastructure live in separate
+        entities so each stays credible. See
+        <a href="/presence-assembly">Presence Assembly</a> for the detail.
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="reveal">
+      <h2 class="heading">The co-originators</h2>
+      <p style="max-width:62ch">
+        EverPresence began in a working session where the three of us developed
+        the idea of seating places as first-class citizens together. We share
+        the origin and the conviction.
+      </p>
+      <div class="grid gap-8" style="margin-top:1.5rem">
+        {
+          team.map((m) => (
+            <FeatureCard title={m.name} body={m.body} element={m.element} />
+          ))
+        }
+      </div>
+      <p style="max-width:62ch; margin-top:1.5rem">
+        Reach any of us directly on the <a href="/contact">contact page</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="reveal">
+      <a href="/contact" class="btn">Start a conversation</a>
+    </div>
+  </section>
+</Main>

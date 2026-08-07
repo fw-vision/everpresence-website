@@ -1,0 +1,201 @@
+---
+export interface Props {
+  name: string;
+  role: string;
+  email: string;
+  phone?: string;
+  org?: string;
+  slogan?: string;
+  element?: "life" | "water" | "air" | "land" | "fire";
+  qr?: string;
+}
+
+const {
+  name,
+  role,
+  email,
+  phone,
+  org = "EverPresence Advocates",
+  slogan = "Places have standing.",
+  element = "life",
+  qr,
+} = Astro.props;
+
+const accentVar = {
+  life: "var(--color-life)",
+  water: "var(--color-water)",
+  air: "var(--color-air)",
+  land: "var(--color-land)",
+  fire: "var(--color-fire)",
+}[element];
+---
+
+<article class="ep-card" style={`--card-accent: ${accentVar};`}>
+  <div class="ep-card__accent"></div>
+
+  <div class="ep-card__top">
+    <div class="min-w-0">
+      <p class="ep-card__wordmark">
+        Ever<span class="ep-card__wordmark-accent">Presence</span>
+      </p>
+      <p class="ep-card__slogan">{slogan}</p>
+    </div>
+    {qr ? (
+      <a href="https://everpresence.ca" class="ep-card__qr" aria-label="everpresence.ca" title="everpresence.ca">
+        <img src={qr} alt="QR code to everpresence.ca" width="92" height="92" loading="lazy" />
+      </a>
+    ) : (
+      <div class="ep-card__qr-plate">
+        <span class="ep-card__qr-place-label font-mono">QR</span>
+      </div>
+    )}
+  </div>
+
+  <div class="ep-card__id">
+    <h3 class="ep-card__name">{name}</h3>
+    <p class="ep-card__role">{role}</p>
+  </div>
+
+  <div class="ep-card__contact">
+    <div class="ep-card__contact-block">
+      <p class="ep-card__org">{org}</p>
+      <a href={`mailto:${email}`} class="ep-card__email" class="block hover:text-ink">
+        {email}
+      </a>
+      {phone && (
+        <a href={`tel:${phone.replace(/[^0-9+]/g, "")}`} class="block hover:text-ink">
+          {phone}
+        </a>
+      )}
+    </div>
+  </div>
+</article>
+
+<style>
+  .ep-card {
+    position: relative;
+    display: flex;
+    width: 100%;
+    max-width: 560px;
+    aspect-ratio: 3.5 / 2;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    border: 1px solid var(--color-iron);
+    background: var(--color-obsidian);
+    padding: 1.1rem 1.15rem 1.1rem 1.35rem;
+  }
+  .ep-card__accent {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 3px;
+    background: var(--card-accent);
+  }
+  .ep-card__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .ep-card__wordmark {
+    font-family: var(--font-display);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    color: var(--color-vellum);
+  }
+  .ep-card__wordmark-accent {
+    color: var(--card-accent);
+  }
+  .ep-card__slogan {
+    margin-top: 0.2rem;
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.06em;
+    color: var(--color-ash);
+  }
+  .ep-card__qr {
+    flex-shrink: 0;
+    display: block;
+    width: 4.25rem;
+    height: 4.25rem;
+    border: 1px solid var(--color-iron);
+    background: var(--color-obsidian);
+    padding: 0.35rem;
+  }
+  .ep-card__qr img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+  }
+  .ep-card__qr-plate {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 4.25rem;
+    height: 4.25rem;
+    border: 1px solid var(--color-iron);
+    background: var(--color-obsidian);
+    padding: 0.35rem;
+  }
+  .ep-card__qr-place-label {
+    display: block;
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    color: var(--color-ash);
+    transform: translateX(2px) translateY(-2px);
+  }
+  .ep-card__name {
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    font-weight: 500;
+    line-height: 1.15;
+    color: var(--color-vellum);
+  }
+  .ep-card__role {
+    margin-top: 0.2rem;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    color: var(--color-ash);
+  }
+  .ep-card__contact {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .ep-card__contact-block {
+    min-width: 0;
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    line-height: 1.55;
+    color: var(--color-ash);
+  }
+  .ep-card__org {
+    color: var(--color-vellum);
+  }
+  .ep-card__email {
+    color: var(--card-accent);
+  }
+  @media (min-width: 640px) {
+    .ep-card {
+      padding: 1.25rem 1.35rem 1.25rem 1.5rem;
+    }
+    .ep-card__wordmark {
+      font-size: 1.05rem;
+    }
+    .ep-card__name {
+      font-size: 1.125rem;
+    }
+    .ep-card__qr, .ep-card__qr-plate {
+      width: 4.75rem;
+      height: 4.75rem;
+      padding: 0.4rem;
+    }
+  }
+</style>

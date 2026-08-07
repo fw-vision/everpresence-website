@@ -1,0 +1,66 @@
+--- 
+import Main from "../layouts/Main.astro";
+import PageHeader from "../components/PageHeader.astro";
+import FeatureCard from "../components/FeatureCard.astro";
+import DataTag from "../components/DataTag.astro";
+import ElementTag from "../components/ElementTag.astro";
+import FullBleedImage from "../components/FullBleedImage.astro";
+import BusinessCard from "../components/BusinessCard.astro";
+
+const title = "Approach | EverPresence Advocates";
+const description = "The process of inclusion: design the inclusion process, build stewarded agents, champion the practice.";
+---
+
+<Main title={title} description={description}>
+  <PageHeader eyebrow="APPROACH" title="The process of inclusion" element="land" />
+
+  <section class="wrap section">
+    <div class="grid gap-8">
+      <FeatureCard
+        title="The steward"
+        body="A legally liable guardian who speaks for the place; Free, Prior, Informed Consent (FPIC) governs consent tempo where Indigenous communities steward the land."
+        element="land"
+      />
+      <FeatureCard
+        title="The stewarded agent"
+        body="A continuously queryable representation carrying the place's interests, backed by the steward."
+        element="water"
+      />
+      <FeatureCard
+        title="The representation logic"
+        body="How the place's stance maps to the decision process: conflict-resolution rules, transparency thresholds, audit trails."
+        element="life"
+      />
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="reveal">
+      <h2 class="heading">The CITAble Business credibility layer</h2>
+      <p>
+        EverPresence assesses venture and portfolio viability with the CITAble Business Index: whether a business is viable, AI-native, human-sound, and aligned to a strategic future worth actualising.
+      </p>
+      <div class="grid gap-4">
+        <DataTag label="Grounding" element="life" />
+        <DataTag label="Buildability" element="water" />
+        <DataTag label="Directional Fit" element="air" />
+        <DataTag label="Societal Contribution" element="land" />
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="reveal">
+      <h2 class="heading">Consent as foundational strength</h2>
+      <p>
+        FPIC governs any representation tied to a community's land or waters. This consent is the foundation of strong, defensible, and legitimate representation.
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="reveal">
+      <a href="/contact" class="btn">Start a conversation</a>
+    </div>
+  </section>
+</Main>

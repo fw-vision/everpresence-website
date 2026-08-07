@@ -1,0 +1,78 @@
+--- 
+import Main from "../layouts/Main.astro";
+import PageHeader from "../components/PageHeader.astro";
+import FeatureCard from "../components/FeatureCard.astro";
+import DataTag from "../components/DataTag.astro";
+import ElementTag from "../components/ElementTag.astro";
+import FullBleedImage from "../components/FullBleedImage.astro";
+import BusinessCard from "../components/BusinessCard.astro";
+
+const title = "Contact | EverPresence Advocates";
+const description = "Start a conversation with EverPresence Advocates about place-based representation.";
+---
+
+<Main title={title} description={description}>
+  <PageHeader
+    eyebrow="CONTACT"
+    title="Start a conversation"
+    lede="We welcome enquiries from civic and government partners, Indigenous nations and stewards, capital and funders, and academic and legal collaborators."
+    element="life"
+  />
+
+  <section class="wrap section">
+    <div class="grid gap-8">
+      <FeatureCard
+        title="Civic and government"
+        body="Municipal and regional governments seeking to operationalise place-based representation."
+        element="water"
+      />
+      <FeatureCard
+        title="Indigenous nations and stewards"
+        body="Indigenous communities and stewards looking to embed place-based presence."
+        element="land"
+      />
+      <FeatureCard
+        title="Capital and funders"
+        body="Funders and impact investors interested in scalable place-based solutions."
+        element="air"
+      />
+      <FeatureCard
+        title="Academic and legal partners"
+        body="Academic institutions and legal practitioners advancing place-based rights literature."
+        element="fire"
+      />
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="reveal">
+      <h2 class="heading">Direct</h2>
+      <p>
+        Reach us directly at <a href="mailto:hello@everpresence.ca">hello@everpresence.ca</a>. We reply personally.
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <BusinessCard
+        name="Francis Wang"
+        role="Co-originator, Advocate"
+        email="francis.wang@fw.vision"
+        element="life"
+      />
+      <BusinessCard
+        name="Erin Trochim"
+        role="Co-originator, Advocate"
+        email="edtrochim@alaska.edu"
+        element="water"
+      />
+      <BusinessCard
+        name="Kimberly Yazzie"
+        role="Co-originator, Advocate"
+        email="kimberly.yazzie@ubc.ca"
+        element="land"
+      />
+    </div>
+  </section>
+</Main>

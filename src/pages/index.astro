@@ -1,0 +1,100 @@
+--- 
+import Main from "../layouts/Main.astro";
+import PageHeader from "../components/PageHeader.astro";
+import FeatureCard from "../components/FeatureCard.astro";
+import DataTag from "../components/DataTag.astro";
+import ElementTag from "../components/ElementTag.astro";
+import Placeholder from "../components/Placeholder.astro";
+import FullBleedImage from "../components/FullBleedImage.astro";
+import BusinessCard from "../components/BusinessCard.astro";
+import EntityVoices from "../components/widgets/EntityVoices";
+import PresenceFlow from "../components/widgets/PresenceFlow";
+
+const title = "EverPresence Advocates | Places have standing";
+const description = "EverPresence Advocates helps governments, communities, and stewards seat places and phenomena as first-class citizens in decision-making.";
+---
+
+<Main title={title} description={description}>
+  <section class="reveal">
+    <FullBleedImage
+      label="hero-life.webp"
+      brief="aerial forest + wetland, lime grade"
+      height="80vh"
+    />
+  </section>
+
+  <section class="wrap section">
+    <div class="reveal">
+      <p class="label">EVERPRESENCE ADVOCATES // PLACE-BASED REPRESENTATION</p>
+      <h1 class="display">Places have standing</h1>
+      <p class="ebleed">
+        The legal ground exists: courts and legislatures have granted rivers and ecosystems standing in more than a dozen jurisdictions. EverPresence Advocates designs the connective process that operationalises this recognition.
+      </p>
+      <div class="flex gap-4">
+        <a href="/contact" class="btn">Start a conversation</a>
+        <a href="/approach" class="btn-ghost">See the approach</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="reveal">
+      <h2 class="heading">Attention asymmetry</h2>
+      <p>
+        Decisions affecting rivers, mountains, and airsheds are made without the affected entity on the record. Capital secures human representation; a river secures none. This asymmetry distorts outcomes, delays consent, and undermines trust.
+      </p>
+      <DataTag label="12+ jurisdictions" element="life" />
+      <DataTag label="FPIC governed" element="life" />
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="grid gap-8">
+      <FeatureCard
+        title="Design the inclusion process"
+        body="We design governance, standing, panel rules, and conflict-resolution logic for seating place-based presence in decision processes."
+        element="land"
+      />
+      <FeatureCard
+        title="Build stewarded agents"
+        body="Continuously queryable representation backed by a legally liable steward who supplies off-process knowledge."
+        element="water"
+      />
+      <FeatureCard
+        title="Champion the practice"
+        body="Advocacy, coalition-building, training, and public storytelling to make place-based standing the norm."
+        element="life"
+      />
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="reveal">
+      <h2 class="heading">Hear the represented</h2>
+      <EntityVoices client:visible />
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="reveal">
+      <h2 class="heading">From stance to policy</h2>
+      <PresenceFlow client:visible element="water" />
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="reveal">
+      <h2 class="heading">Delivery via Presence Assembly</h2>
+      <p>
+        The neutral CitizenPOV Presence Assembly platform carries the representation; EverPresence designs and advocates; the firewall keeps the platform neutral.
+      </p>
+      <a href="/presence-assembly" class="btn">Learn more</a>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="reveal">
+      <a href="/contact" class="btn">Start a conversation</a>
+    </div>
+  </section>
+</Main>

@@ -1,0 +1,96 @@
+---
+import Main from "../layouts/Main.astro";
+import PageHeader from "../components/PageHeader.astro";
+import FeatureCard from "../components/FeatureCard.astro";
+import DataTag from "../components/DataTag.astro";
+
+const title = "Precedent | EverPresence Advocates";
+const description =
+  "Standing for places already exists in law across more than a dozen jurisdictions. EverPresence operationalises it.";
+
+const cases = [
+  {
+    name: "Whanganui River",
+    place: "New Zealand, 2017",
+    element: "water" as const,
+    body: "The Te Awa Tupua Act granted the river legal personhood as an indivisible and living whole from the mountains to the sea. Two guardians, Te Pou Tupua, speak for it. This is the statutory treaty-settlement pathway.",
+  },
+  {
+    name: "Atrato River",
+    place: "Colombia, 2016",
+    element: "water" as const,
+    body: "The Constitutional Court recognised the river, its basin, and its tributaries as a subject of rights, and named a Guardian Commission. It introduced biocultural rights. This is the judicial-recognition pathway.",
+  },
+  {
+    name: "Mar Menor",
+    place: "Spain, 2022",
+    element: "water" as const,
+    body: "Europe's first ecosystem legal person, created by a citizen legislative initiative and upheld by the Constitutional Court. Any person has standing to act on the lagoon's behalf.",
+  },
+  {
+    name: "Magpie River / Muteshekau Shipu",
+    place: "Quebec, 2021",
+    element: "land" as const,
+    body: "Canada's first recognition: the Innu Council of Ekuanitshit and the regional municipality granted the river legal personhood and nine rights through parallel resolutions, guarding it against dam development.",
+  },
+  {
+    name: "Lake Erie Bill of Rights",
+    place: "United States, 2020",
+    element: "fire" as const,
+    body: "A cautionary case. Toledo voters granted the lake rights, and a federal court struck the measure down as unconstitutionally vague and beyond municipal authority. The lesson is precision: standing must be drafted to survive review.",
+  },
+];
+---
+
+<Main title={title} description={description}>
+  <PageHeader
+    eyebrow="PRECEDENT"
+    title="Standing that law already recognises"
+    element="water"
+    lede="Standing for places exists across more than a dozen jurisdictions. EverPresence operationalises it. We keep personhood, standing, rights-bearing, and citizenship analytically distinct."
+  />
+
+  <section class="wrap section">
+    <div class="reveal">
+      <h2 class="heading">Three legal pathways</h2>
+      <p style="max-width:62ch">
+        Jurisdictions have used three distinct devices to give a place standing:
+        constitutional rights of nature, statutory personhood embedded in treaty
+        settlements, and judicial recognition. Each produces a different
+        guardianship and enforcement structure. The precedents below ground
+        every claim we make.
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="grid gap-8">
+      {
+        cases.map((c) => (
+          <div class="reveal">
+            <div style="margin-bottom:0.6rem">
+              <DataTag label={c.place} element={c.element} />
+            </div>
+            <FeatureCard title={c.name} body={c.body} element={c.element} />
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="reveal">
+      <h2 class="heading">The ground exists</h2>
+      <p style="max-width:62ch">
+        The legal recognition is real and growing. The missing piece is the
+        connective process that makes standing operational inside a decision,
+        and the neutral platform that carries it. See
+        <a href="/approach">the approach</a> and
+        <a href="/presence-assembly">the delivery platform</a>.
+      </p>
+      <div style="margin-top:1.5rem">
+        <a href="/contact" class="btn">Start a conversation</a>
+      </div>
+    </div>
+  </section>
+</Main>

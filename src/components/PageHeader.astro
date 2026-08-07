@@ -1,0 +1,36 @@
+---
+export interface Props {
+  eyebrow?: string;
+  title: string;
+  lede?: string;
+  element?: "life" | "water" | "air" | "land" | "fire";
+}
+
+const { eyebrow, title, lede, element = "life" } = Astro.props;
+
+const elementColor = {
+  life: "var(--color-life)",
+  water: "var(--color-water)",
+  air: "var(--color-air)",
+  land: "var(--color-land)",
+  fire: "var(--color-fire)",
+}[element];
+---
+
+<section class="wrap section">
+  <div class="ep-page-header">
+    {eyebrow && <p class="label" style={`color: ${elementColor};`}>{eyebrow}</p>}
+    <h1 class="heading">{title}</h1>
+    {lede && <p class="ep-page-header__lede">{lede}</p>}
+  </div>
+</section>
+
+<style>
+  .ep-page-header {
+    text-align: left;
+  }
+  .ep-page-header__lede {
+    max-width: 65ch;
+    color: var(--color-ash);
+  }
+</style>

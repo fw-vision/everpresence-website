@@ -1,0 +1,29 @@
+---
+export interface Props {
+  size?: "sm" | "md";
+}
+const { size = "md" } = Astro.props;
+---
+
+<span class:list={["ep-wordmark", `ep-wordmark--${size}`]}>
+  Ever<span class="ep-wordmark__accent">Presence</span>
+</span>
+
+<style>
+  .ep-wordmark {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: var(--color-vellum);
+    line-height: 1;
+  }
+  .ep-wordmark--sm {
+    font-size: 0.9375rem;
+  }
+  .ep-wordmark--md {
+    font-size: 1.0625rem;
+  }
+  .ep-wordmark__accent {
+    color: var(--color-life);
+  }
+</style>

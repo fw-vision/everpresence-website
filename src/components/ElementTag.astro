@@ -1,0 +1,52 @@
+---
+export interface Props {
+  element: "life" | "water" | "air" | "land" | "fire";
+  label?: string;
+}
+
+const { element, label } = Astro.props;
+
+const labels = {
+  life: "Life",
+  water: "Water",
+  air: "Air/Wind",
+  land: "Land/Earth",
+  fire: "Fire",
+};
+
+const resolvedLabel = label || labels[element];
+
+const bg = {
+  life: "var(--color-life)",
+  water: "var(--color-water)",
+  air: "var(--color-air)",
+  land: "var(--color-land)",
+  fire: "var(--color-fire)",
+}[element];
+---
+
+<span class="ep-element-tag">
+  <span class="ep-element-tag__swatch" style={`background: ${bg};`}></span>
+  <span class="ep-element-tag__label font-mono">{resolvedLabel}</span>
+</span>
+
+<style>
+  .ep-element-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    padding: 2px 2px 2px 0;
+  }
+  .ep-element-tag__swatch {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: calc(var(--radius-mark) * 0.5);
+  }
+  .ep-element-tag__label {
+    font-size: var(--text-caption);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-vellum);
+  }
+</style>

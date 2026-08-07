@@ -1,0 +1,95 @@
+---
+import Main from "../layouts/Main.astro";
+import PageHeader from "../components/PageHeader.astro";
+import FeatureCard from "../components/FeatureCard.astro";
+import Placeholder from "../components/Placeholder.astro";
+
+const title = "Presence Assembly | EverPresence Advocates";
+const description =
+  "The neutral platform that seats places and phenomena in the consultation pipeline. EverPresence advocates; the platform stays neutral.";
+---
+
+<Main title={title} description={description}>
+  <PageHeader
+    eyebrow="DELIVERY"
+    title="Presence Assembly"
+    element="air"
+    lede="The neutral platform that seats places and phenomena in the same auditable consultation pipeline used for citizens."
+  />
+
+  <section class="wrap section">
+    <div class="reveal">
+      <h2 class="heading">A neutral platform for place-based presence</h2>
+      <p style="max-width:62ch">
+        Presence Assembly is a capability of the CitizenPOV platform, a separate
+        and neutral entity. It seats a river, a watershed, an airshed, or a
+        forest in the same transparent, auditable pipeline that carries citizen
+        submissions, so an affected place holds standing on the record alongside
+        the people who spoke.
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="reveal">
+      <h2 class="heading">The firewall</h2>
+      <p style="max-width:62ch">
+        The neutral platform's trust is its core product, so the commercial
+        relationships live in EverPresence. EverPresence designs the process,
+        builds the stewarded agents, and advocates the practice. CitizenPOV
+        Presence Assembly stays neutral transparency infrastructure. The
+        separation keeps each entity credible.
+      </p>
+      <div class="grid gap-8" style="margin-top:1.5rem">
+        <FeatureCard
+          title="EverPresence Advocates"
+          body="For-profit. Designs the inclusion process, builds stewarded agents, advises clients, champions the practice. Holds the advocacy voice and the client relationships."
+          element="fire"
+          tag="ADVOCACY"
+        />
+        <FeatureCard
+          title="CitizenPOV Presence Assembly"
+          body="Neutral, non-profit. Transparency and audit infrastructure that seats place-based presence in the pipeline. Takes no positions. Trust is the product."
+          element="air"
+          tag="NEUTRAL PLATFORM"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="reveal">
+      <h2 class="heading">Stance to policy</h2>
+      <p style="max-width:62ch">
+        A represented stance flows through the pipeline the same way a citizen
+        submission does: captured from the steward, clustered with human input,
+        carried to the decision record, and left visible and auditable against
+        open data. The place's perspective becomes a traceable line item rather
+        than an omission.
+      </p>
+      <div style="margin-top:1.5rem">
+        <Placeholder
+          label="band-presence-assembly.webp"
+          brief="Abstract aerial suggesting a representation network over terrain, air grade"
+          ratio="21/9"
+          element="air"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="reveal">
+      <h2 class="heading">Consent and data sovereignty</h2>
+      <p style="max-width:62ch">
+        FPIC governs any representation tied to a community's land or waters, and
+        it sets the tempo. Data handling follows the CARE Principles and OCAP.
+        A community controls its own representation through a steward it chooses,
+        and it can withdraw.
+      </p>
+      <div style="margin-top:1.5rem">
+        <a href="/contact" class="btn">Start a conversation</a>
+      </div>
+    </div>
+  </section>
+</Main>
