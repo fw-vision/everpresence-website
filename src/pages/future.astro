@@ -1,0 +1,217 @@
+---
+import Main from "../layouts/Main.astro";
+import PageHeader from "../components/PageHeader.astro";
+import FeatureCard from "../components/FeatureCard.astro";
+import DataTag from "../components/DataTag.astro";
+import { ForesightScope } from "@fw-vision/widgets";
+import "@fw-vision/widgets/style.css";
+import { sovereigntyForesightData } from "../data/foresight";
+
+const title = "The Future | EverPresence Advocates";
+const description =
+  "A trajectory toward Indigenous data sovereignty: from a sovereign compute foundation to trustless cross-community stewardship, mapped on the FW.VISION ForesightScope with the failure lines that derail it.";
+
+const horizons = [
+  {
+    h: "H1",
+    span: "3-8 years",
+    title: "Compute-for-representation",
+    element: "land" as const,
+    body: "Communities operate sovereign, energy-resilient compute on their own territory. A place can be represented because the compute to host its agent exists locally, under data-sovereign terms. This is the infrastructure gate: consulting and technical partnerships.",
+  },
+  {
+    h: "H1.5-H2",
+    span: "8-18 years",
+    title: "Bounded experimentation and knowledge aggregation",
+    element: "water" as const,
+    body: "Stewarded presence agents pilot the representation of specific watersheds, corridors, and sacred sites under FPIC-gated protocols. Knowledge-context aggregation follows: traditional ecological knowledge, scientific monitoring, and cultural protocols compose while retaining integrity. Process design and oracle-as-a-service.",
+  },
+  {
+    h: "H2-H2.5",
+    span: "18-35 years",
+    title: "Collaborative composition",
+    element: "life" as const,
+    body: "Trustless cross-community collaboration enables decentralised stewardship coordination and environmental-credit markets tied to outcomes. Communities coordinate at watershed and corridor scale through system rules rather than direct trust. Coalition facilitation and cross-community governance design.",
+  },
+];
+
+const failures = [
+  {
+    stage: "Node 1: Compute-for-representation",
+    element: "land" as const,
+    items: [
+      "Foreign compute dependency: external cloud reliance recreates external control and extraction patterns.",
+      "Talent and capacity gaps: infrastructure becomes ornamental when communities cannot operate it.",
+      "Energy-resilience failure: fragile power collapses representation exactly when it is needed most.",
+      "Kumbaya-assumption clash: historical inter-community tensions stall shared infrastructure.",
+    ],
+  },
+  {
+    stage: "Node 2: Bounded experimentation",
+    element: "water" as const,
+    items: [
+      "Extractive-data-mining perception: without co-design and benefit, pilots read as neocolonial harvesting.",
+      "Consent violations in agent training: data used outside FPIC erodes trust in the whole concept.",
+      "Over-simplified place definition: reducing a place to a data model loses the relationships that matter.",
+      "Legal-liability gaps: unclear standing for agent outputs leaves communities exposed without benefit.",
+    ],
+  },
+  {
+    stage: "Node 3: Knowledge-context aggregation",
+    element: "air" as const,
+    items: [
+      "Standardisation erases cultural specificity: external standards flatten distinct knowledge systems.",
+      "Knowledge commodification: aggregated knowledge treated as IP rather than a stewardship commons.",
+      "Technical-complexity exclusion: systems so complex only outside experts can run them.",
+      "Cross-protocol conflict: differing community protocols stall aggregation without a resolution path.",
+    ],
+  },
+  {
+    stage: "Node 4: Collaborative composition",
+    element: "fire" as const,
+    items: [
+      "Cryptocurrency-scam association: reputation contagion leads communities and regulators to reject the tools.",
+      "External market manipulation: large actors distort stewardship-credit markets away from ecological purpose.",
+      "Technical barriers exclude communities: only sophisticated communities participate, worsening equity.",
+      "Cross-border jurisdictional conflict: conflicting legal regimes fragment transboundary collaboration.",
+    ],
+  },
+];
+---
+
+<Main title={title} description={description}>
+  <PageHeader
+    eyebrow="THE LONG HORIZON"
+    title="A trajectory toward Indigenous data sovereignty"
+    element="water"
+    lede="Seating a place as a first-class citizen is a staged adoption path, gated by data-sovereignty readiness, that runs from a sovereign compute foundation to trustless cross-community stewardship. Each stage carries four plausible failures that derail it."
+  />
+
+  <!-- Stakes -->
+  <section class="wrap section">
+    <div class="reveal">
+      <p class="label" style="color: var(--color-water)">WHY IT IS GATED</p>
+      <h2 class="heading" style="margin-top:0.6rem">
+        Adoption is gated by sovereignty readiness, not by technical feasibility.
+      </h2>
+      <p style="max-width:62ch; margin-top:1rem">
+        A place cannot be represented if the compute to host its agent does not
+        exist on its territory, and it should not be represented without consent.
+        The trajectory below sequences adoption from the lowest-risk step upward,
+        so each stage de-risks the next. It rests on established Indigenous
+        data-governance grounding: OCAP, CARE, and FPIC.
+      </p>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:1.25rem">
+        <DataTag label="OCAP since 1998" element="water" />
+        <DataTag label="CARE 2019" element="water" />
+        <DataTag label="FPIC / Bill C-15" element="water" />
+        <DataTag label="29% lack high-speed access" element="fire" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Live ForesightScope -->
+  <section class="wrap section">
+    <div class="reveal">
+      <p class="label" style="color: var(--color-water)">FORESIGHTSCOPE</p>
+      <h2 class="heading" style="margin-top:0.6rem; max-width:20ch">
+        The preferred trajectory, and the lines that derail it.
+      </h2>
+      <p style="max-width:62ch; margin-top:1rem">
+        History converges at the present; the future cone expands to the right.
+        Scenarios sit on horizon rings by likelihood. The preferred trajectory
+        reaches collaborative cross-community stewardship, with a mid-horizon
+        milestone of bounded pilots and knowledge aggregation. When a binding
+        constraint is left unaddressed, the storyline falls to the off-ramp: the
+        failure line into the lower half of the cone.
+      </p>
+      <div
+        style="margin-top:2rem; width:100%; aspect-ratio:16/9; max-height:560px; border:1px solid var(--color-iron); background: color-mix(in srgb, var(--color-vellum) 2%, var(--color-obsidian));"
+      >
+        <ForesightScope
+          client:only="react"
+          theme="dark"
+          data={sovereigntyForesightData}
+        />
+      </div>
+      <p class="label" style="margin-top:1rem; text-transform:none; color:var(--color-ash)">
+        The ForesightScope is a foresight instrument developed by FW.VISION. It
+        is a continuously developed model, not a forecast.
+      </p>
+    </div>
+  </section>
+
+  <!-- Horizon phasing -->
+  <section class="wrap section">
+    <div class="reveal">
+      <p class="label" style="color: var(--color-water)">MULTI-HORIZON PHASING</p>
+      <h2 class="heading" style="margin-top:0.6rem">
+        Compute first. Then pilots and knowledge. Then collaboration.
+      </h2>
+      <div class="grid gap-8" style="margin-top:2rem">
+        {
+          horizons.map((h) => (
+            <FeatureCard
+              title={`${h.h} · ${h.span} · ${h.title}`}
+              body={h.body}
+              element={h.element}
+            />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Failure conditions (the four-to-two) -->
+  <section class="wrap section">
+    <div class="reveal">
+      <p class="label" style="color: var(--color-fire)">THE FOUR-TO-TWO</p>
+      <h2 class="heading" style="margin-top:0.6rem; max-width:22ch">
+        For every path forward, four plausible failures that derail it.
+      </h2>
+      <p style="max-width:62ch; margin-top:1rem">
+        The four-to-two framing, developed with Erin Trochim and Kimberly Yazzie,
+        names four distinct failure off-ramps per stage, and the navigation logic
+        to steer around each. Naming the failures is how a coalition steers clear
+        of them. These are the lines that fall to the lower half of the cone.
+      </p>
+      <div class="grid gap-8" style="margin-top:2rem">
+        {
+          failures.map((f) => (
+            <div>
+              <div style="margin-bottom:0.6rem">
+                <DataTag label={f.stage} element={f.element} />
+              </div>
+              <ul style="margin:0; padding-left:1.1rem; max-width:70ch">
+                {f.items.map((it) => (
+                  <li style="margin-bottom:0.5rem">{it}</li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- How EverPresence guides the path -->
+  <section class="wrap section">
+    <div class="reveal">
+      <p class="label" style="color: var(--color-water)">HOW WE GUIDE IT</p>
+      <h2 class="heading" style="margin-top:0.6rem">
+        A defensible, consent-paced adoption path.
+      </h2>
+      <p style="max-width:62ch; margin-top:1rem">
+        EverPresence guides communities and their partners through this
+        trajectory stage by stage: infrastructure consulting at the compute
+        foundation, process design and stewarded-agent development in the pilot
+        stage, oracle-as-a-service for knowledge aggregation, and coalition
+        facilitation for collaborative composition. The neutral platform stays
+        neutral; EverPresence carries the advocacy and the design.
+      </p>
+      <div style="margin-top:1.5rem">
+        <a href="/contact" class="btn">Start a conversation</a>
+      </div>
+    </div>
+  </section>
+</Main>

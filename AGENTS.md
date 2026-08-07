@@ -21,7 +21,7 @@ This repository is **public**. Do not include private information (see Privacy f
 | `docs/brand/IMAGE-STYLE.md` | Locked visual seed for the two image families (natural-entity photography; steward-with-equipment SVG diagrams). |
 | `docs/brand/voice.md` | Advocacy voice (conviction, credibility, warmth; grounded in legal precedent). |
 | `docs/strategy/positioning.md` | The process-of-inclusion white space, the two-entity firewall (public-safe). |
-| `docs/adr/` | Architecture decisions (static hosting, standalone stack, INVERSA-derived elemental theme, entity-perspective IA). |
+| `docs/adr/` | Architecture decisions (static hosting, standalone stack, INVERSA-derived elemental theme, entity-perspective IA, FW.VISION widgets private dependency). |
 | `docs/plans/` | Local build-spec prompts, image-generation prompts, Cursor handoff briefs. GITIGNORED. Not published. |
 
 ## Privacy firewall (critical - public repo)
@@ -37,7 +37,7 @@ Everything web-facing is drawn only from public-safe brand, strategy, and preced
 ## Verification (critical)
 
 - **Build:** `bunx astro build` (terminates; exit 0 = compiles). Use bun.
-- **Install:** `bun install`. Standalone: no private `@fw-vision/*` packages, no token required.
+- **Install:** `bun install`. Requires a GitHub Packages read token for `@fw-vision/widgets` (the ForesightScope on the Future page). Set `GITHUB_TOKEN_FWVISION` locally; CI reads the `FWVISION_PACKAGES_TOKEN` secret. Run `bun run check:packages` to verify the token before installing. The token is never committed; `.npmrc` interpolates it at install time. See ADR 0005.
 - **Dev smoke only:** if you must run `bunx astro dev`, start it in a background job, wait ~9s, capture output, then kill it. NEVER leave a dev server running; it blocks the session.
 - A successful build proves code compiles. Visual verification is manual.
 
@@ -49,7 +49,7 @@ Everything web-facing is drawn only from public-safe brand, strategy, and preced
 | Styling | Tailwind 4 via `@tailwindcss/vite` (CSS `@source`, no JS config) |
 | Islands | `@astrojs/react` for interactive widgets (EntityVoices, PresenceFlow), `client:visible` |
 | Vite | Pinned via `overrides: { "vite": "npm:vite@^7.1.5" }` |
-| Dependencies | Standalone; no private packages. Self-contained public repo. |
+| Dependencies | Mostly self-contained. One private package: `@fw-vision/widgets` (the ForesightScope) via GitHub Packages, token-gated. See ADR 0005. |
 | Hosting | GitHub Pages (static) via `.github/workflows/deploy.yml` (bun) |
 | Package manager | bun |
 
