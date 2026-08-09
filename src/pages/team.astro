@@ -5,7 +5,40 @@ import BusinessCard from "../components/BusinessCard.astro";
 
 const title = "Team | EverPresence Advocates";
 const description =
-  "The co-originators of EverPresence Advocates: Francis Wang, Erin Trochim, and Kimberly Yazzie.";
+  "The co-originators of EverPresence Advocates, framed through the five elements of place-based representation.";
+
+const originators = [
+  {
+    name: "Water",
+    element: "water" as const,
+    role: "Co-originator, Advocate",
+    qr: "/images/qr/qr-water.webp",
+  },
+  {
+    name: "Land",
+    element: "land" as const,
+    role: "Co-originator, Advocate",
+    qr: "/images/qr/qr-land.webp",
+  },
+  {
+    name: "Air",
+    element: "air" as const,
+    role: "Co-originator, Advocate",
+    qr: "/images/qr/qr-life.webp",
+  },
+  {
+    name: "Life",
+    element: "life" as const,
+    role: "Co-originator, Advocate",
+    qr: "/images/qr/qr-life.webp",
+  },
+  {
+    name: "Fire",
+    element: "fire" as const,
+    role: "Co-originator, Advocate",
+    qr: "/images/qr/qr-land.webp",
+  },
+];
 ---
 
 <Main title={title} description={description}>
@@ -13,7 +46,7 @@ const description =
     eyebrow="TEAM"
     title="The co-originators"
     element="life"
-    lede="EverPresence began in a working session where the three of us developed the idea of seating places as first-class citizens together. We share the origin and the conviction."
+    lede="EverPresence grew from a shared conviction that places and phenomena can hold standing in decision-making. The five elements name the classes of entity we help seat on the record."
   />
 
   <section class="wrap section">
@@ -50,32 +83,21 @@ const description =
     <div class="reveal">
       <h2 class="heading">Cards</h2>
       <p style="max-width:62ch; margin-bottom:1.5rem">
-        Francis brings process design and the CITAble methodology. Erin brings
-        geospatial and environmental-data depth. Kimberly brings Indigenous
-        data-sovereignty, consent expertise, and guardianship-tradition grounding.
+        While personal profiles are being finished, the originators are presented
+        through the five elemental accents that structure the practice. Reach the
+        practice at hello@everpresence.ca.
       </p>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <BusinessCard
-          name="Francis Wang"
-          role="Co-originator, Advocate"
-          email="francis.wang@fw.vision"
-          element="life"
-          qr="/images/qr/qr-life.webp"
-        />
-        <BusinessCard
-          name="Erin Trochim"
-          role="Co-originator, Advocate"
-          email="edtrochim@alaska.edu"
-          element="water"
-          qr="/images/qr/qr-water.webp"
-        />
-        <BusinessCard
-          name="Kimberly Yazzie"
-          role="Co-originator, Advocate"
-          email="kimberly.yazzie@ubc.ca"
-          element="land"
-          qr="/images/qr/qr-land.webp"
-        />
+        {
+          originators.map((o) => (
+            <BusinessCard
+              name={o.name}
+              role={o.role}
+              element={o.element}
+              qr={o.qr}
+            />
+          ))
+        }
       </div>
     </div>
   </section>

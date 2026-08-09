@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
 import { EntityWireframe } from "./entities/EntityWireframe";
 import type { Element, Entity } from "./entities/types";
+import { useElementAudio } from "./useElementAudio";
 
 /**
  * Hear the Elements — INVERSA Body Cams-style full-bleed stage:
  * mono index + lede, large wireframe, floating accent callout panels.
+ * Per-element ambient beds with 2s overlapping crossfade.
  */
 
 const ACCENT: Record<Element, string> = {
@@ -131,6 +133,7 @@ const ENTITIES: (Entity & {
 export default function EntityVoices() {
   const [active, setActive] = useState<Element>("water");
   const [reduced, setReduced] = useState(false);
+  const { level, allOn, cycleLevel, toggleAll } = useElementAudio(active);
 
   useEffect(() => {
     setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -139,45 +142,78 @@ export default function EntityVoices() {
   const entity = ENTITIES.find((e) => e.id === active) ?? ENTITIES[0];
   const accent = ACCENT[entity.id];
 
+  const select = (id: Element) => setActive(id);
+
   const onKey = (e: React.KeyboardEvent, i: number) => {
     if (e.key === "ArrowRight" || e.key === "ArrowDown") {
       e.preventDefault();
-      setActive(ENTITIES[(i + 1) % ENTITIES.length].id);
+      select(ENTITIES[(i + 1) % ENTITIES.length].id);
     } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
       e.preventDefault();
-      setActive(ENTITIES[(i - 1 + ENTITIES.length) % ENTITIES.length].id);
+      select(ENTITIES[(i - 1 + ENTITIES.length) % ENTITIES.length].id);
     }
   };
 
   return (
     <div className="ep-elements">
-      <div role="tablist" aria-label="Elements" className="ep-elements__tabs">
-        {ENTITIES.map((e, i) => {
-          const on = e.id === active;
-          return (
-            <button
-              key={e.id}
-              role="tab"
-              aria-selected={on}
-              tabIndex={on ? 0 : -1}
-              onClick={() => setActive(e.id)}
-              onKeyDown={(ev) => onKey(ev, i)}
-              className="ep-elements__tab"
-              style={{
-                background: on ? ACCENT[e.id] : "transparent",
-                color: on ? "var(--color-obsidian)" : "var(--color-vellum)",
-                borderColor: on ? ACCENT[e.id] : "var(--color-iron)",
-                transition: reduced
-                  ? "none"
-                  : "background 220ms ease, color 220ms ease, border-color 220ms ease",
-              }}
-            >
-              {e.tab}
-            </button>
-          );
-        })}
+      <div className="ep-elements__toolbar">
+        <div role="tablist" aria-label="Elements" className="ep-elements__tabs">
+          {ENTITIES.map((e, i) => {
+            const on = e.id === active;
+            return (
+              <button
+                key={e.id}
+                role="tab"
+                aria-selected={on}
+                tabIndex={on ? 0 : -1}
+                onClick={() => select(e.id)}
+                onKeyDown={(ev) => onKey(ev, i)}
+                className="ep-elements__tab"
+                style={{
+                  background: on ? ACCENT[e.id] : "transparent",
+                  color: on ? "var(--color-obsidian)" : "var(--color-vellum)",
+                  borderColor: on ? ACCENT[e.id] : "var(--color-iron)",
+                  transition: reduced
+                    ? "none"
+                    : "background 220ms ease, color 220ms ease, border-color 220ms ease",
+                }}
+              >
+                {e.tab}
+              </button>
+            );
+          })}
+        </div>
+        <div className="ep-elements__sound-row">
+          <button
+            type="button"
+            className="ep-elements__sound"
+            aria-label={`Sound level: ${level}. Click to cycle Ambient, On, Off.`}
+            onClick={cycleLevel}
+            style={{
+              color: level === "off" ? "var(--color-ash)" : "var(--color-life)",
+              borderColor:
+                level === "off" ? "var(--color-iron)" : "var(--color-life)",
+            }}
+          >
+            SOUND · {level.toUpperCase()}
+          </button>
+          <button
+            type="button"
+            className="ep-elements__sound"
+            aria-pressed={allOn}
+            aria-label={`Beds: ${allOn ? "all elements" : "active element only"}`}
+            onClick={toggleAll}
+            disabled={level === "off"}
+            style={{
+              color: allOn ? "var(--color-water)" : "var(--color-ash)",
+              borderColor: allOn ? "var(--color-water)" : "var(--color-iron)",
+              opacity: level === "off" ? 0.45 : 1,
+            }}
+          >
+            {allOn ? "ALL" : "ONE"}
+          </button>
+        </div>
       </div>
-
       <div
         role="tabpanel"
         className="ep-elements__stage"
@@ -230,10 +266,41 @@ export default function EntityVoices() {
           flex-direction: column;
           gap: 1.25rem;
         }
+        .ep-elements__toolbar {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+          gap: 0.75rem;
+        }
         .ep-elements__tabs {
           display: flex;
           flex-wrap: wrap;
           gap: 6px;
+        }
+        .ep-elements__sound-row {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 6px;
+          align-items: center;
+        }
+        .ep-elements__sound {
+          font-family: var(--font-mono);
+          font-size: 12px;
+          letter-spacing: 0.06em;
+          text-transform: uppercase;
+          padding: 6px 10px;
+          border-radius: 3.6px;
+          cursor: pointer;
+          background: transparent;
+          border: 1px solid var(--color-iron);
+        }
+        .ep-elements__sound:hover:not(:disabled) {
+          color: var(--color-life);
+          border-color: var(--color-life);
+        }
+        .ep-elements__sound:disabled {
+          cursor: not-allowed;
         }
         .ep-elements__tab {
           font-family: var(--font-mono);

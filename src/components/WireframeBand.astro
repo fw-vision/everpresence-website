@@ -12,7 +12,7 @@ const {
   band,
   element,
   alt,
-  height = "min(50vh, 520px)",
+  height = "clamp(34vh, 40vh, 46vh)",
   caption,
 } = Astro.props;
 
@@ -37,8 +37,8 @@ const accentSrc = `/images/bands/contour-${band}-accent.png`;
       class="ep-wire-band__base"
       src={baseSrc}
       alt={alt}
-      width="1600"
-      height="900"
+      width="2560"
+      height="1706"
       loading="lazy"
       decoding="async"
     />
@@ -61,6 +61,7 @@ const accentSrc = `/images/bands/contour-${band}-accent.png`;
     position: relative;
     display: block;
     width: 100vw;
+    max-width: none;
     margin-left: calc(50% - 50vw);
     margin-right: calc(50% - 50vw);
   }
@@ -70,6 +71,8 @@ const accentSrc = `/images/bands/contour-${band}-accent.png`;
     align-items: center;
     justify-content: center;
     width: 100%;
+    min-width: 100%;
+    height: var(--wire-height);
     min-height: var(--wire-height);
     background: var(--color-obsidian);
     overflow: hidden;
@@ -77,8 +80,9 @@ const accentSrc = `/images/bands/contour-${band}-accent.png`;
   .ep-wire-band__base {
     display: block;
     width: 100%;
-    height: var(--wire-height);
-    max-height: none;
+    min-width: 100%;
+    max-width: none;
+    height: 100%;
     object-fit: cover;
     object-position: center;
     border: 0;
@@ -86,6 +90,8 @@ const accentSrc = `/images/bands/contour-${band}-accent.png`;
   .ep-wire-band__accent {
     position: absolute;
     inset: 0;
+    width: 100%;
+    height: 100%;
     pointer-events: none;
     background: var(--wire-accent);
     -webkit-mask-repeat: no-repeat;

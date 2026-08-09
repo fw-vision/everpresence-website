@@ -2,11 +2,11 @@
 export interface Props {
   name: string;
   role: string;
-  email: string;
+  email?: string;
   phone?: string;
   org?: string;
   slogan?: string;
-  element?: "life" | "water" | "air" | "land" | "fire";
+  element?: "life" | "water" | "air" | "land" | "fire" | "neutral";
   qr?: string;
 }
 
@@ -27,6 +27,7 @@ const accentVar = {
   air: "var(--color-air)",
   land: "var(--color-land)",
   fire: "var(--color-fire)",
+  neutral: "var(--color-ash)",
 }[element];
 ---
 
@@ -59,9 +60,11 @@ const accentVar = {
   <div class="ep-card__contact">
     <div class="ep-card__contact-block">
       <p class="ep-card__org">{org}</p>
-      <a href={`mailto:${email}`} class="ep-card__email">
-        {email}
-      </a>
+      {email && (
+        <a href={`mailto:${email}`} class="ep-card__email">
+          {email}
+        </a>
+      )}
       {phone && (
         <a href={`tel:${phone.replace(/[^0-9+]/g, "")}`}>
           {phone}
