@@ -210,7 +210,7 @@ export default function EntityVoices() {
               opacity: level === "off" ? 0.45 : 1,
             }}
           >
-            {allOn ? "ALL" : "ONE"}
+            ALL
           </button>
         </div>
       </div>
