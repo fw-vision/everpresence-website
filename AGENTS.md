@@ -11,7 +11,9 @@ The public brand website for **EverPresence Advocates**, a for-profit advocacy a
 
 The neutral transparency platform EverPresence builds on is **CitizenPOV's Presence Assembly** capability (owned by Amanda Wu). EverPresence advocates; CitizenPOV stays neutral. The two are firewalled by ownership and function.
 
-This repository is **public**. Do not include private information (see Privacy firewall). Brand and content direction come from `docs/` and the companion CITAble package (private); do not invent positioning.
+This repository is **public**. Do not include private information (see Privacy firewall). Brand and content direction come from `docs/` and the parent CITAble workspace at `../..`; do not invent positioning.
+
+Before changing positioning, legal framing, partnership language, or public claims, read `../../OVERVIEW.md`, `../../indicators-strategy/strategy.md`, and `../../brand/voice.md`. Use the project `docs/` for implementation-specific design and public-safe positioning.
 
 ## Read next (in this repo)
 
